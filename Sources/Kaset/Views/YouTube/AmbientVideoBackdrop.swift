@@ -1,42 +1,57 @@
 import AppKit
-import CoreGraphics
 import SwiftUI
 
 struct AmbientVideoBackdrop: View {
-    let videoId: String?
+    struct GlowLayer {
+        let scale: CGFloat
+        let blurFraction: CGFloat
+        let minimumBlurRadius: CGFloat
+    }
+
+    static let glowLayers = [
+        GlowLayer(scale: 1.22, blurFraction: 0.09, minimumBlurRadius: 48),
+        GlowLayer(scale: 1.04, blurFraction: 0.035, minimumBlurRadius: 20),
+    ]
+    static let glowSaturation: Double = 1.5
+    static let stillSize = CGSize(width: 320, height: 180)
+
+    let videoId: String
     let thumbnailURL: URL?
     let style: AmbientBackdropStyle
     var liveFraction: Double?
     var storyboardSpec: String?
 
-    @State private var palette: ColorExtractor.ColorPalette = .default
-    @State private var thumbnailSwatches: [Color] = []
-    @State private var frameSwatches: [[Color]] = []
+    @State private var still: NSImage?
+    @State private var frames: [NSImage] = []
     @State private var loadedVideoId: String?
     @State private var lowPowerModeEnabled = ProcessInfo.processInfo.isLowPowerModeEnabled
 
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
-    nonisolated static let animatedTimelineInterval: TimeInterval = 1.0 / 8.0
-
     var body: some View {
-        let style = self.effectiveStyle
-        Group {
-            if style == .off {
-                Color.clear
-            } else if self.reduceTransparency {
-                self.flatTint
-            } else {
+        GeometryReader { proxy in
+            if let image = self.currentImage {
                 ZStack {
-                    Color(nsColor: .windowBackgroundColor)
-                    self.ambientContent
+                    ForEach(Self.glowLayers.indices, id: \.self) { index in
+                        let layer = Self.glowLayers[index]
+                        Image(nsImage: image)
+                            .resizable()
+                            .interpolation(.medium)
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                            .scaleEffect(layer.scale)
+                            .saturation(Self.glowSaturation)
+                            .blur(radius: Self.blurRadius(for: proxy.size, layer: layer))
+                    }
                 }
+                .opacity(Self.glowOpacity(for: self.effectiveStyle))
+                .id(self.imageIdentity)
+                .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.6), value: self.palette)
-        .animation(.easeInOut(duration: 0.5), value: style)
+        .animation(.easeInOut(duration: 1.2), value: self.imageIdentity)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.NSProcessInfoPowerStateDidChange)) { _ in
             self.lowPowerModeEnabled = ProcessInfo.processInfo.isLowPowerModeEnabled
         }
@@ -45,10 +60,28 @@ struct AmbientVideoBackdrop: View {
         }
     }
 
+    static func blurRadius(for size: CGSize, layer: GlowLayer) -> CGFloat {
+        max(layer.minimumBlurRadius, min(size.width, size.height * 16 / 9) * layer.blurFraction)
+    }
+
+    static func glowOpacity(for style: AmbientBackdropStyle) -> Double {
+        switch style {
+        case .off: 0
+        case .soft: 0.75
+        case .glow, .live: 1
+        }
+    }
+
+    static func frameIndex(fraction: Double?, frameCount: Int) -> Int? {
+        guard frameCount > 0 else { return nil }
+        let clamped = min(max(fraction ?? 0, 0), 1)
+        return min(Int((clamped * Double(frameCount)).rounded(.down)), frameCount - 1)
+    }
+
     private var loadKey: String {
         let style = self.effectiveStyle
         let hasStoryboardSpec = style == .live && self.storyboardSpec != nil
-        return "\(self.videoId ?? "-")|\(style.rawValue)|\(hasStoryboardSpec)"
+        return "\(self.videoId)|\(style.rawValue)|\(hasStoryboardSpec)"
     }
 
     private var effectiveStyle: AmbientBackdropStyle {
@@ -70,216 +103,97 @@ struct AmbientVideoBackdrop: View {
         return style
     }
 
-    private var ambientContent: some View {
-        GeometryReader { geo in
-            let style = self.effectiveStyle
-            if style == .soft || self.reduceMotion {
-                self.auroraLayer(size: geo.size, time: nil)
-            } else {
-                TimelineView(.periodic(from: .now, by: Self.animatedTimelineInterval)) { timeline in
-                    self.auroraLayer(
-                        size: geo.size,
-                        time: timeline.date.timeIntervalSinceReferenceDate
-                    )
-                }
-            }
+    private var liveFrameIndex: Int? {
+        guard self.effectiveStyle == .live else { return nil }
+        return Self.frameIndex(fraction: self.liveFraction, frameCount: self.frames.count)
+    }
+
+    private var currentImage: NSImage? {
+        guard self.effectiveStyle != .off,
+              !self.reduceTransparency,
+              self.loadedVideoId == self.videoId
+        else { return nil }
+        if let index = self.liveFrameIndex {
+            return self.frames[index]
         }
+        return self.still
     }
 
-    @ViewBuilder
-    private func auroraLayer(size: CGSize, time: TimeInterval?) -> some View {
-        let frames = self.renderFrames
-        let intensity: Double = self.effectiveStyle == .soft ? 0.7 : 1.0
-        if frames.count <= 1 || self.reduceMotion {
-            Self.aurora(
-                colors: frames.first ?? self.fallbackColors,
-                size: size,
-                time: time,
-                colorScheme: self.colorScheme,
-                intensity: intensity
-            )
-        } else {
-            let position = (self.liveFraction ?? 0) * Double(frames.count - 1)
-            let lower = min(max(Int(position.rounded(.down)), 0), frames.count - 1)
-            let upper = min(lower + 1, frames.count - 1)
-            let blend = position - Double(lower)
-            let lowerColors = frames[lower].isEmpty ? self.fallbackColors : frames[lower]
-            let upperColors = frames[upper].isEmpty ? self.fallbackColors : frames[upper]
-            ZStack {
-                Self.aurora(colors: lowerColors, size: size, time: time, colorScheme: self.colorScheme, intensity: intensity)
-                    .opacity(1 - blend)
-                Self.aurora(colors: upperColors, size: size, time: time, colorScheme: self.colorScheme, intensity: intensity)
-                    .opacity(blend)
-            }
-            .animation(.easeInOut(duration: 0.7), value: self.liveFraction)
+    private var imageIdentity: String {
+        if let index = self.liveFrameIndex {
+            return "\(self.videoId)#\(index)"
         }
+        return self.videoId
     }
 
-    private var colorsAreCurrent: Bool {
-        self.loadedVideoId == self.videoId
+    private var stillURLs: [URL] {
+        [URL(string: "https://i.ytimg.com/vi/\(self.videoId)/mqdefault.jpg"), self.thumbnailURL].compactMap(\.self)
     }
 
-    private var currentPalette: ColorExtractor.ColorPalette {
-        self.colorsAreCurrent ? self.palette : .default
-    }
-
-    private var renderFrames: [[Color]] {
-        switch self.effectiveStyle {
-        case .live where self.colorsAreCurrent && !self.frameSwatches.isEmpty:
-            self.frameSwatches
-        default:
-            [self.fallbackColors]
-        }
-    }
-
-    private var fallbackColors: [Color] {
-        if self.colorsAreCurrent, !self.thumbnailSwatches.isEmpty {
-            return self.thumbnailSwatches
-        }
-        return [self.currentPalette.primary, self.currentPalette.secondary]
-    }
-
-    private static func aurora(
-        colors: [Color],
-        size: CGSize,
-        time: TimeInterval?,
-        colorScheme: ColorScheme,
-        intensity: Double
-    ) -> some View {
-        let isDark = colorScheme == .dark
-        let blend: BlendMode = isDark ? .plusLighter : .normal
-        let coreOpacity: Double = (isDark ? 0.55 : 0.30) * intensity
-        let elapsed = time ?? 0
-
-        return ZStack {
-            ForEach(Array(colors.prefix(Self.layout.count).enumerated()), id: \.offset) { index, color in
-                let spot = Self.layout[index]
-                let period = Self.periods[index]
-                let phase = Self.phases[index]
-                let driftX = time == nil ? 0 : 0.12 * size.width * sin(elapsed / period + phase)
-                let driftY = time == nil ? 0 : 0.10 * size.height * cos(elapsed / (period + 6) + phase)
-                let diameter = size.width
-
-                RadialGradient(
-                    colors: [color.opacity(coreOpacity), .clear],
-                    center: .center,
-                    startRadius: 0,
-                    endRadius: diameter * 0.5
-                )
-                .frame(width: diameter, height: diameter)
-                .position(
-                    x: spot.x * size.width + driftX,
-                    y: spot.y * size.height + driftY
-                )
-                .blendMode(blend)
-            }
-        }
-        .compositingGroup()
-        .blur(radius: 46)
-        .frame(width: size.width, height: size.height)
-        .clipped()
-    }
-
-    private static let layout: [(x: CGFloat, y: CGFloat)] = [
-        (0.28, 0.24), (0.74, 0.20), (0.18, 0.58), (0.82, 0.64), (0.50, 0.42),
-    ]
-
-    private static let periods: [Double] = [19, 23, 29, 31, 37]
-    private static let phases: [Double] = [0.0, 1.7, 3.1, 4.6, 5.9]
-
-    private var flatTint: some View {
-        ZStack {
-            Color(nsColor: .windowBackgroundColor)
-            LinearGradient(
-                colors: [self.currentPalette.primary.opacity(0.14), .clear],
-                startPoint: .top,
-                endPoint: .center
-            )
-        }
+    private var autoFrameURLs: [URL] {
+        (1 ... 3).compactMap { URL(string: "https://i.ytimg.com/vi/\(self.videoId)/\($0).jpg") }
     }
 
     private func load() async {
         let style = self.effectiveStyle
         guard style != .off else { return }
 
-        let resolved: (palette: ColorExtractor.ColorPalette, swatches: [Color])? = if let url = self.thumbnailURL ?? self.fallbackThumbnailURL {
-            await Self.loadPaletteAndSwatches(url: url, size: CGSize(width: 1280, height: 720))
-        } else {
-            nil
+        if self.loadedVideoId != self.videoId {
+            self.still = nil
+            self.frames = []
         }
-        if Task.isCancelled {
-            return
-        }
-        let isNewVideo = self.loadedVideoId != self.videoId
-        self.palette = resolved?.palette ?? .default
-        self.thumbnailSwatches = resolved?.swatches ?? []
-        if isNewVideo {
-            self.frameSwatches = []
-        }
+
+        let still = await Self.loadFirstImage(urls: self.stillURLs, size: Self.stillSize)
+        guard !Task.isCancelled else { return }
+        self.still = still
         self.loadedVideoId = self.videoId
 
         guard style == .live else {
-            self.frameSwatches = []
+            self.frames = []
             return
         }
 
-        if let spec = self.storyboardSpec,
-           let sheet = StoryboardSheet(spec: spec),
-           let sets = await Self.loadStoryboardSwatches(sheet: sheet),
-           !sets.isEmpty
-        {
-            if Task.isCancelled {
-                return
-            }
-            self.frameSwatches = sets
-            return
+        var frames: [NSImage] = []
+        if let spec = self.storyboardSpec, let sheet = StoryboardSheet(spec: spec) {
+            frames = await Self.loadStoryboardFrames(sheet: sheet)
         }
+        if frames.isEmpty {
+            frames = await Self.loadImages(urls: self.autoFrameURLs, size: CGSize(width: 120, height: 90))
+        }
+        guard !Task.isCancelled else { return }
+        self.frames = frames
+    }
 
-        var sets: [[Color]] = []
-        for url in self.storyboardFrameURLs() {
-            if let swatches = await Self.loadSwatches(url: url, size: CGSize(width: 320, height: 180)),
-               !swatches.isEmpty
-            {
-                sets.append(swatches)
+    private nonisolated static func loadFirstImage(urls: [URL], size: CGSize) async -> NSImage? {
+        for url in urls {
+            if let image = await self.loadImage(url: url, size: size) {
+                return image
             }
         }
-        if Task.isCancelled {
-            return
+        return nil
+    }
+
+    private nonisolated static func loadImages(urls: [URL], size: CGSize) async -> [NSImage] {
+        var images: [NSImage] = []
+        for url in urls {
+            if let image = await self.loadImage(url: url, size: size) {
+                images.append(image)
+            }
         }
-        self.frameSwatches = sets
+        return images
     }
 
-    private var fallbackThumbnailURL: URL? {
-        guard let videoId else { return nil }
-        return URL(string: "https://i.ytimg.com/vi/\(videoId)/mqdefault.jpg")
-    }
-
-    private func storyboardFrameURLs() -> [URL] {
-        guard let videoId else { return [] }
-        return (1 ... 3).compactMap { URL(string: "https://i.ytimg.com/vi/\(videoId)/\($0).jpg") }
-    }
-
-    // swiftformat:disable modifierOrder
-    nonisolated private static func loadPaletteAndSwatches(
-        url: URL,
-        size: CGSize
-    ) async -> (palette: ColorExtractor.ColorPalette, swatches: [Color])? {
-        guard let nsImage = await ImageCache.shared.image(for: url, targetSize: size) else {
+    private nonisolated static func loadImage(url: URL, size: CGSize) async -> NSImage? {
+        guard let nsImage = await ImageCache.shared.image(for: url, targetSize: size),
+              let cgImage = nsImage.cgImage(forProposedRect: nil, context: nil, hints: nil)
+        else {
             return nil
         }
-        return (ColorExtractor.extractPalette(from: nsImage), Self.extractSwatches(from: nsImage))
+        return NSImage(cgImage: self.croppedToWidescreen(cgImage), size: .zero)
     }
 
-    nonisolated private static func loadSwatches(url: URL, size: CGSize) async -> [Color]? {
-        guard let nsImage = await ImageCache.shared.image(for: url, targetSize: size) else {
-            return nil
-        }
-        return Self.extractSwatches(from: nsImage)
-    }
-
-    nonisolated private static func loadStoryboardSwatches(sheet: StoryboardSheet) async -> [[Color]]? {
-        var sets: [[Color]] = []
-        var lastNonEmpty: [Color] = []
+    private nonisolated static func loadStoryboardFrames(sheet: StoryboardSheet) async -> [NSImage] {
+        var frames: [NSImage] = []
         for (sheetIndex, sheetURL) in sheet.sheetURLs.enumerated() {
             guard let nsImage = await ImageCache.shared.image(for: sheetURL, targetSize: nil),
                   let cgImage = nsImage.cgImage(forProposedRect: nil, context: nil, hints: nil)
@@ -293,144 +207,25 @@ struct AmbientVideoBackdrop: View {
             )
             for rect in rects {
                 guard let cell = cgImage.cropping(to: rect) else { continue }
-                let swatches = Self.extractSwatches(from: NSImage(cgImage: cell, size: .zero))
-                if !swatches.isEmpty {
-                    lastNonEmpty = swatches
-                }
-                sets.append(lastNonEmpty)
+                frames.append(NSImage(cgImage: cell, size: .zero))
             }
         }
-        let trimmed = sets.drop { $0.isEmpty }
-        return trimmed.isEmpty ? nil : Array(trimmed)
+        return frames
     }
 
-    nonisolated private static func extractSwatches(from image: NSImage, maxCount: Int = 5) -> [Color] {
-        guard let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-            return []
-        }
-        let dimension = 24
-        guard let context = CGContext(
-            data: nil,
-            width: dimension,
-            height: dimension,
-            bitsPerComponent: 8,
-            bytesPerRow: dimension * 4,
-            space: CGColorSpaceCreateDeviceRGB(),
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else {
-            return []
-        }
-
-        context.interpolationQuality = .medium
-        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: dimension, height: dimension))
-
-        guard let data = context.data else {
-            return []
-        }
-        let pointer = data.bindMemory(to: UInt8.self, capacity: dimension * dimension * 4)
-
-        let binCount = 12
-        var weight = [Double](repeating: 0, count: binCount)
-        var sumR = [Double](repeating: 0, count: binCount)
-        var sumG = [Double](repeating: 0, count: binCount)
-        var sumB = [Double](repeating: 0, count: binCount)
-
-        for index in 0 ..< (dimension * dimension) {
-            let offset = index * 4
-            let red = Double(pointer[offset]) / 255
-            let green = Double(pointer[offset + 1]) / 255
-            let blue = Double(pointer[offset + 2]) / 255
-
-            let maxC = max(red, green, blue)
-            let minC = min(red, green, blue)
-            let brightness = maxC
-            let saturation = maxC > 0 ? (maxC - minC) / maxC : 0
-
-            guard brightness > 0.12, brightness < 0.97, saturation > 0.18 else {
-                continue
-            }
-
-            let hue = Self.hue(red: red, green: green, blue: blue, maxC: maxC, minC: minC)
-            let bin = min(binCount - 1, Int(hue / 360 * Double(binCount)))
-            let pixelWeight = saturation * brightness
-            weight[bin] += pixelWeight
-            sumR[bin] += red * pixelWeight
-            sumG[bin] += green * pixelWeight
-            sumB[bin] += blue * pixelWeight
-        }
-
-        let clusters = (0 ..< binCount)
-            .filter { weight[$0] > 0 }
-            .map { bin in
-                (weight: weight[bin], color: Self.glowColor(
-                    red: sumR[bin] / weight[bin],
-                    green: sumG[bin] / weight[bin],
-                    blue: sumB[bin] / weight[bin]
-                ))
-            }
-            .sorted { $0.weight > $1.weight }
-            .prefix(maxCount)
-            .map(\.color)
-
-        return Array(clusters)
+    nonisolated static func widescreenCropRect(width: Int, height: Int) -> CGRect {
+        let fullRect = CGRect(x: 0, y: 0, width: width, height: height)
+        guard width > 0, height > 0 else { return fullRect }
+        let widescreenHeight = (CGFloat(width) * 9 / 16).rounded(.down)
+        guard CGFloat(height) - widescreenHeight >= 2 else { return fullRect }
+        let inset = ((CGFloat(height) - widescreenHeight) / 2).rounded(.down)
+        return CGRect(x: 0, y: inset, width: CGFloat(width), height: widescreenHeight)
     }
 
-    nonisolated private static func hue(
-        red: Double,
-        green: Double,
-        blue: Double,
-        maxC: Double,
-        minC: Double
-    ) -> Double {
-        let delta = maxC - minC
-        guard delta > 0 else { return 0 }
-        var hue: Double = if maxC == red {
-            ((green - blue) / delta).truncatingRemainder(dividingBy: 6)
-        } else if maxC == green {
-            (blue - red) / delta + 2
-        } else {
-            (red - green) / delta + 4
-        }
-        hue *= 60
-        return hue < 0 ? hue + 360 : hue
-    }
-
-    nonisolated private static func glowColor(red: Double, green: Double, blue: Double) -> Color {
-        let base = NSColor(red: red, green: green, blue: blue, alpha: 1)
-        var hue: CGFloat = 0
-        var saturation: CGFloat = 0
-        var brightness: CGFloat = 0
-        var alpha: CGFloat = 0
-        base.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
-        let boosted = NSColor(
-            hue: hue,
-            saturation: min(saturation * 1.35, 1),
-            brightness: max(min(brightness * 1.1, 0.9), 0.55),
-            alpha: 1
-        )
-        return Color(nsColor: boosted)
-    }
-    // swiftformat:enable modifierOrder
-}
-
-extension View {
-    func ambientVideoBackdrop(
-        videoId: String?,
-        thumbnailURL: URL?,
-        style: AmbientBackdropStyle,
-        liveFraction: Double?,
-        storyboardSpec: String?
-    ) -> some View {
-        self.background {
-            AmbientVideoBackdrop(
-                videoId: videoId,
-                thumbnailURL: thumbnailURL,
-                style: style,
-                liveFraction: liveFraction,
-                storyboardSpec: storyboardSpec
-            )
-            .ignoresSafeArea()
-        }
+    private nonisolated static func croppedToWidescreen(_ image: CGImage) -> CGImage {
+        let rect = self.widescreenCropRect(width: image.width, height: image.height)
+        guard rect.height < CGFloat(image.height) else { return image }
+        return image.cropping(to: rect) ?? image
     }
 }
 

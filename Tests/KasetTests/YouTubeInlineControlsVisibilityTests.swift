@@ -26,38 +26,27 @@ struct YouTubeInlineControlsVisibilityTests {
         #expect(Self.shouldShow(isAssistiveNavigationActive: true))
     }
 
-    @Test("Controls region counts as visible only when its whole strip is in the scroll view")
-    func controlsRegionVisibility() {
-        let video = CGSize(width: 1600, height: 900)
-        #expect(YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: -20, width: 1600, height: 1000)
-        ))
-        #expect(!YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: -20, width: 1600, height: 700)
-        ))
-        #expect(!YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: 870, width: 1600, height: 700)
-        ))
-        #expect(YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: 840, width: 1600, height: 700)
-        ))
-        #expect(YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: -20, width: 1600, height: 880),
-            bottomInset: 60
-        ))
-        #expect(!YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: CGRect(x: 0, y: -20, width: 1600, height: 880)
-        ))
-        #expect(YouTubeInlineControlsVisibility.isControlsRegionVisible(
-            videoSize: video,
-            visibleBounds: nil
-        ))
+    @Test("Captions lift clear of the on-video controls only while they show")
+    func captionLiftFollowsControls() {
+        #expect(YouTubeInlineControlsVisibility.captionLift(controlsVisible: false) == 0)
+        #expect(YouTubeInlineControlsVisibility.captionLift(controlsVisible: true) == YouTubeInlineControlsVisibility.captionLift)
+        #expect(YouTubeInlineControlsVisibility.captionLift > 52 + 8)
+    }
+
+    @Test("Caption lift script sets the page variable in whole pixels")
+    func captionLiftScriptSetsVariable() {
+        #expect(YouTubeWatchWebView.captionLiftScript(points: 68).contains("'--kaset-caption-lift', '68px'"))
+        #expect(YouTubeWatchWebView.captionLiftScript(points: -10).contains("'0px'"))
+        #expect(YouTubeWatchWebView.captionLiftScript(points: .nan).contains("'0px'"))
+        #expect(YouTubeWatchWebView.captionLiftScript(points: 67.6).contains("'68px'"))
+    }
+
+    @MainActor
+    @Test("Bottom captions use the lift variable and animate with the controls")
+    func extractionCaptionsUseLift() {
+        let script = YouTubeWatchWebView.extractionScript
+        #expect(script.contains("bottom: max(4%, var(--kaset-caption-lift, 0px)) !important;"))
+        #expect(script.contains("transition: bottom 0.18s ease-in-out !important;"))
     }
 
     private static func shouldShow(

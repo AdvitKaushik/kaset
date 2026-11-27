@@ -502,6 +502,11 @@ private struct YouTubeVideoWindowContent: View {
                 self.isHovering || isPresented
             )
         }
+        .onChange(of: self.showsWindowChrome, initial: true) { _, showsChrome in
+            YouTubeWatchWebView.shared.setCaptionLift(
+                YouTubeInlineControlsVisibility.captionLift(controlsVisible: showsChrome)
+            )
+        }
     }
 
     private var showsWindowChrome: Bool {

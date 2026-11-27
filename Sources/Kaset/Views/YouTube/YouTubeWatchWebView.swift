@@ -21,6 +21,7 @@ final class YouTubeWatchWebView {
     let logger = DiagnosticsLogger.player
 
     var pendingSeek: Double?
+    var captionLift: CGFloat = 0
 
     private var loadGeneration = 0
 
@@ -101,7 +102,7 @@ final class YouTubeWatchWebView {
         self.currentContainer = container
         self.webKitManager?.extensionHostWebViewDidBecomeActive(webView)
         webView.translatesAutoresizingMaskIntoConstraints = true
-        webView.frame = container.bounds
+        webView.frame = (container as? YouTubeWatchContainerView)?.pixelAlignedSurfaceFrame ?? container.bounds
         webView.autoresizingMask = [.width, .height]
     }
 

@@ -4,7 +4,11 @@ import SwiftUI
 enum YouTubeInlineControlsVisibility {
     static let idleDelay: Duration = .seconds(3)
 
-    static let controlsRegionHeight: CGFloat = 60
+    static let captionLift: CGFloat = 68
+
+    static func captionLift(controlsVisible: Bool) -> CGFloat {
+        controlsVisible ? self.captionLift : 0
+    }
 
     static func shouldShow(
         isPlaying: Bool,
@@ -18,16 +22,6 @@ enum YouTubeInlineControlsVisibility {
             || isPointerOverControls
             || isControlPopupOpen
             || isAssistiveNavigationActive
-    }
-
-    static func isControlsRegionVisible(
-        videoSize: CGSize,
-        visibleBounds: CGRect?,
-        bottomInset: CGFloat = 0
-    ) -> Bool {
-        guard let visibleBounds else { return true }
-        return visibleBounds.minY <= videoSize.height - self.controlsRegionHeight + 1
-            && visibleBounds.maxY + bottomInset >= videoSize.height - 1
     }
 }
 
@@ -150,6 +144,14 @@ private struct YouTubeInlineVideoControlsModifier: ViewModifier {
                 if !isEnabled {
                     self.resetInteractionState()
                 }
+            }
+            .onChange(of: self.isEnabled && self.showsControls, initial: true) { _, controlsVisible in
+                YouTubeWatchWebView.shared.setCaptionLift(
+                    YouTubeInlineControlsVisibility.captionLift(controlsVisible: controlsVisible)
+                )
+            }
+            .onDisappear {
+                YouTubeWatchWebView.shared.setCaptionLift(0)
             }
     }
 

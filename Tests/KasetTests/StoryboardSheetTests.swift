@@ -180,8 +180,27 @@ struct AmbientBackdropStyleTests {
         ) == .glow)
     }
 
-    @Test("Animated ambient cadence is periodic rather than display-link paced")
-    func animatedAmbientCadenceIsThrottled() {
-        #expect(AmbientVideoBackdrop.animatedTimelineInterval >= 0.1)
+    @Test("Live glow picks the storyboard frame for the playback position")
+    func liveGlowFrameIndexFollowsPlayback() {
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0, frameCount: 100) == 0)
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0.5, frameCount: 100) == 50)
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: 1, frameCount: 100) == 99)
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: nil, frameCount: 100) == 0)
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: 1.4, frameCount: 3) == 2)
+        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0.5, frameCount: 0) == nil)
+    }
+
+    @Test("Letterboxed thumbnails are cropped to 16:9 before glowing")
+    func letterboxedThumbnailsAreCroppedToWidescreen() {
+        #expect(AmbientVideoBackdrop.widescreenCropRect(width: 120, height: 90) == CGRect(x: 0, y: 11, width: 120, height: 67))
+        #expect(AmbientVideoBackdrop.widescreenCropRect(width: 320, height: 180) == CGRect(x: 0, y: 0, width: 320, height: 180))
+        #expect(AmbientVideoBackdrop.widescreenCropRect(width: 0, height: 0) == .zero)
+    }
+
+    @Test("Glow is dimmer for Soft and hidden when off")
+    func glowOpacityFollowsStyle() {
+        #expect(AmbientVideoBackdrop.glowOpacity(for: .off) == 0)
+        #expect(AmbientVideoBackdrop.glowOpacity(for: .soft) < AmbientVideoBackdrop.glowOpacity(for: .glow))
+        #expect(AmbientVideoBackdrop.glowOpacity(for: .live) == AmbientVideoBackdrop.glowOpacity(for: .glow))
     }
 }

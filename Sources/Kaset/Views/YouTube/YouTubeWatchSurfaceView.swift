@@ -46,6 +46,8 @@ enum YouTubeWatchSurfaceAttachment {
 }
 
 final class YouTubeWatchContainerView: NSView {
+    static let edgeBleed: CGFloat = 1.5
+
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         self.postsFrameChangedNotifications = true
@@ -60,8 +62,30 @@ final class YouTubeWatchContainerView: NSView {
 
     override func layout() {
         super.layout()
+        let surfaceFrame = self.pixelAlignedSurfaceFrame
         for subview in self.subviews where subview is WKWebView {
-            subview.frame = self.bounds.insetBy(dx: -1.5, dy: -1.5)
+            subview.frame = surfaceFrame
         }
+    }
+
+    override func setFrameOrigin(_ newOrigin: NSPoint) {
+        super.setFrameOrigin(newOrigin)
+        self.needsLayout = true
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        self.needsLayout = true
+    }
+
+    override func viewDidChangeBackingProperties() {
+        super.viewDidChangeBackingProperties()
+        self.needsLayout = true
+    }
+
+    var pixelAlignedSurfaceFrame: NSRect {
+        let bleedFrame = self.bounds.insetBy(dx: -Self.edgeBleed, dy: -Self.edgeBleed)
+        guard self.window != nil else { return bleedFrame.integral }
+        return self.backingAlignedRect(bleedFrame, options: .alignAllEdgesOutward)
     }
 }

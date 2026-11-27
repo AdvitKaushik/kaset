@@ -83,13 +83,24 @@ struct SettingsManagerTests {
         #expect(UserDefaults.standard.bool(forKey: SettingsManager.Keys.popOutVideoOnNavigateAway) == true)
     }
 
-    @Test("Missing showYouTubeControlsOnVideo value loads as false")
-    func missingShowYouTubeControlsOnVideoLoadsAsFalse() throws {
+    @Test("Missing showYouTubeControlsOnVideo value loads as true")
+    func missingShowYouTubeControlsOnVideoLoadsAsTrue() throws {
         let suiteName = "SettingsManagerTests.showYouTubeControlsOnVideo.missing.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         defaults.removePersistentDomain(forName: suiteName)
+
+        #expect(SettingsManager.loadShowYouTubeControlsOnVideo(from: defaults) == true)
+    }
+
+    @Test("Stored false showYouTubeControlsOnVideo value loads as false")
+    func storedFalseShowYouTubeControlsOnVideoLoadsAsFalse() throws {
+        let suiteName = "SettingsManagerTests.showYouTubeControlsOnVideo.false.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        defaults.set(false, forKey: SettingsManager.Keys.showYouTubeControlsOnVideo)
 
         #expect(SettingsManager.loadShowYouTubeControlsOnVideo(from: defaults) == false)
     }

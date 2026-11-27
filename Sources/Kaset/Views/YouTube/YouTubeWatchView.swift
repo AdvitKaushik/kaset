@@ -19,7 +19,6 @@ struct YouTubeWatchView: View {
 
     @State private var commentDraft = ""
     @State private var settings = SettingsManager.shared
-    @State private var isVideoControlsRegionOnScreen = true
 
     private var ambientStyle: AmbientBackdropStyle {
         self.settings.resolvedAmbientStyle
@@ -50,50 +49,22 @@ struct YouTubeWatchView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                self.videoSurface
-                    .onGeometryChange(for: Bool.self) { [bottomInset = self.bottomPlayerBarHeight] proxy in
-                        YouTubeInlineControlsVisibility.isControlsRegionVisible(
-                            videoSize: proxy.size,
-                            visibleBounds: proxy.bounds(of: .scrollView),
-                            bottomInset: bottomInset
-                        )
-                    } action: { isVisible in
-                        self.isVideoControlsRegionOnScreen = isVisible
-                    }
+        GeometryReader { proxy in
+            let layout = YouTubeWatchLayout.resolve(viewport: CGSize(
+                width: proxy.size.width,
+                height: proxy.size.height - proxy.safeAreaInsets.top - proxy.safeAreaInsets.bottom
+            ))
 
-                HStack(alignment: .top, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        self.metadataSection
-
-                        if !self.viewModel.data.chapters.isEmpty {
-                            Divider()
-
-                            self.chaptersSection
-                        }
-
-                        Divider()
-
-                        self.commentsSection
-                    }
+            ScrollView {
+                self.watchContent(layout: layout)
+                    .padding(.leading, layout.leadingInset)
                     .frame(maxWidth: .infinity, alignment: .leading)
-
-                    self.relatedColumn
-                        .frame(width: 360)
-                }
+                    .padding(.top, YouTubeWatchLayout.topPadding)
+                    .padding(.bottom, YouTubeWatchLayout.bottomPadding)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 20)
         }
         .disabled(self.viewModel.ask.isExpanded)
-        .ambientVideoBackdrop(
-            videoId: self.video.videoId,
-            thumbnailURL: self.video.thumbnailURL,
-            style: self.ambientStyle,
-            liveFraction: self.ambientLiveFraction,
-            storyboardSpec: self.ambientStoryboardSpec
-        )
+        .background(Color.black.ignoresSafeArea())
         .navigationTitle(String(localized: ""))
         .toolbarBackgroundVisibility(.hidden, for: .automatic)
         .toolbar {
@@ -127,7 +98,50 @@ struct YouTubeWatchView: View {
             self.youtubePlayer.inlineSurfaceWillDisappear(videoId: self.video.videoId)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .youtubePlayerBarInset(isHidden: self.showsControlsOnVideo)
+        .youtubePlayerBarInset(isHidden: self.hidesBottomPlayerBar)
+        .environment(\.colorScheme, .dark)
+    }
+
+    private func watchContent(layout: YouTubeWatchLayout) -> some View {
+        HStack(alignment: .top, spacing: YouTubeWatchLayout.columnSpacing) {
+            VStack(alignment: .leading, spacing: 16) {
+                self.videoSurface
+                    .frame(width: layout.playerWidth, height: layout.playerHeight)
+                    .background {
+                        AmbientVideoBackdrop(
+                            videoId: self.video.videoId,
+                            thumbnailURL: self.video.thumbnailURL,
+                            style: self.ambientStyle,
+                            liveFraction: self.ambientLiveFraction,
+                            storyboardSpec: self.ambientStoryboardSpec
+                        )
+                    }
+
+                self.metadataSection
+
+                if !self.viewModel.data.chapters.isEmpty {
+                    Divider()
+
+                    self.chaptersSection
+                }
+
+                if !layout.isTwoColumn {
+                    Divider()
+
+                    self.relatedColumn
+                }
+
+                Divider()
+
+                self.commentsSection
+            }
+            .frame(width: layout.playerWidth, alignment: .leading)
+
+            if layout.isTwoColumn {
+                self.relatedColumn
+                    .frame(width: layout.relatedWidth, alignment: .leading)
+            }
+        }
     }
 
     private var askPlayerOffsetMilliseconds: Int64 {
@@ -145,12 +159,11 @@ struct YouTubeWatchView: View {
     private var showsControlsOnVideo: Bool {
         self.settings.showYouTubeControlsOnVideo
             && self.presentsLiveSurface
-            && self.isVideoControlsRegionOnScreen
             && !self.viewModel.ask.isExpanded
     }
 
-    private var bottomPlayerBarHeight: CGFloat {
-        self.showsControlsOnVideo ? 0 : YouTubeInlineControlsVisibility.controlsRegionHeight
+    private var hidesBottomPlayerBar: Bool {
+        self.settings.showYouTubeControlsOnVideo && !self.viewModel.ask.isExpanded
     }
 
     private var playsInFloatingWindow: Bool {

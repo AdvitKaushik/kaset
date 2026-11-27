@@ -439,7 +439,7 @@ final class SettingsManager {
     }
 
     static func loadShowYouTubeControlsOnVideo(from defaults: UserDefaults) -> Bool {
-        defaults.object(forKey: Keys.showYouTubeControlsOnVideo) as? Bool ?? false
+        defaults.object(forKey: Keys.showYouTubeControlsOnVideo) as? Bool ?? true
     }
 
     static func loadAppearance(from defaults: UserDefaults) -> AppAppearance {

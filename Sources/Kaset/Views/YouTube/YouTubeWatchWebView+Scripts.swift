@@ -543,9 +543,10 @@ extension YouTubeWatchWebView {
                     }
 
                     .caption-window.ytp-caption-window-bottom {
-                        bottom: 4% !important;
+                        bottom: max(4%, var(--kaset-caption-lift, 0px)) !important;
                         top: auto !important;
                         margin-bottom: 0 !important;
+                        transition: bottom 0.18s ease-in-out !important;
                     }
 
                     .ytp-chrome-bottom, .ytp-chrome-top, .ytp-gradient-bottom,
@@ -993,6 +994,31 @@ extension YouTubeWatchWebView {
         """
         let level = await self.evaluateForString(script)
         return (level?.isEmpty == false) ? level : nil
+    }
+
+    func setCaptionLift(_ points: CGFloat) {
+        let lift = Self.clampedCaptionLift(points)
+        guard lift != self.captionLift else { return }
+        self.captionLift = lift
+        self.webView?.evaluateJavaScript(Self.captionLiftScript(points: lift), completionHandler: nil)
+    }
+
+    func reapplyCaptionLift() {
+        self.webView?.evaluateJavaScript(Self.captionLiftScript(points: self.captionLift), completionHandler: nil)
+    }
+
+    nonisolated static func clampedCaptionLift(_ points: CGFloat) -> CGFloat {
+        points.isFinite ? max(points, 0).rounded() : 0
+    }
+
+    nonisolated static func captionLiftScript(points: CGFloat) -> String {
+        let lift = Int(Self.clampedCaptionLift(points))
+        return """
+        (function() {
+            const root = document.documentElement;
+            if (root) { root.style.setProperty('--kaset-caption-lift', '\(lift)px'); }
+        })();
+        """
     }
 
     func setQualityLevel(_ level: String) {
