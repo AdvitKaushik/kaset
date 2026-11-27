@@ -181,7 +181,7 @@ struct YouTubePlayerBar: View {
                             Image(systemName: self.youtubePlayer.currentRating == .like ? "hand.thumbsup.fill" : "hand.thumbsup")
                                 .font(.system(size: 16, weight: .regular))
                                 .frame(width: 10, height: 16)
-                                .foregroundStyle(self.youtubePlayer.currentRating == .like ? Self.brandAccent : .primary)
+                                .foregroundStyle(self.youtubePlayer.currentRating == .like ? Self.brandAccent : .secondary)
                                 .contentTransition(.symbolEffect(.replace))
                         }
                     )
@@ -201,7 +201,7 @@ struct YouTubePlayerBar: View {
                             Image(systemName: self.youtubePlayer.currentRating == .dislike ? "hand.thumbsdown.fill" : "hand.thumbsdown")
                                 .font(.system(size: 16, weight: .regular))
                                 .frame(width: 10, height: 16)
-                                .foregroundStyle(self.youtubePlayer.currentRating == .dislike ? Self.brandAccent : .primary)
+                                .foregroundStyle(self.youtubePlayer.currentRating == .dislike ? Self.brandAccent : .secondary)
                                 .contentTransition(.symbolEffect(.replace))
                         }
                     )
@@ -374,7 +374,7 @@ struct YouTubePlayerBar: View {
                         Image(systemName: self.youtubePlayer.isInWatchLater ? "clock.fill" : "clock")
                             .font(.system(size: 15, weight: .regular))
                             .frame(width: 16, height: 16)
-                            .foregroundStyle(self.youtubePlayer.isInWatchLater ? Self.brandAccent : .primary)
+                            .foregroundStyle(self.youtubePlayer.isInWatchLater ? Self.brandAccent : .secondary)
                             .contentTransition(.symbolEffect(.replace))
                     }
                 )
@@ -420,7 +420,7 @@ struct YouTubePlayerBar: View {
                 Image(systemName: self.youtubePlayer.surfaceLocation == .floating ? "pip.exit" : "pip.enter")
                     .font(.system(size: 15, weight: .regular))
                     .frame(width: 13, height: 14)
-                    .foregroundStyle(self.youtubePlayer.surfaceLocation == .floating ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.youtubePlayer.surfaceLocation == .floating ? Self.brandAccent : .secondary)
                     .contentTransition(.symbolEffect(.replace))
             }
             .disabled(self.youtubePlayer.currentVideo == nil || self.youtubePlayer.isWindowFullscreen)
@@ -449,7 +449,7 @@ struct YouTubePlayerBar: View {
             Image(systemName: self.youtubePlayer.activeCaptionLanguageCode == nil ? "captions.bubble" : "captions.bubble.fill")
                 .font(.system(size: 16, weight: .regular))
                 .frame(width: 16, height: 16)
-                .foregroundStyle(self.youtubePlayer.activeCaptionLanguageCode == nil ? .primary : Self.brandAccent)
+                .foregroundStyle(self.youtubePlayer.activeCaptionLanguageCode == nil ? .secondary : Self.brandAccent)
         }
         .disabled(self.youtubePlayer.currentVideo == nil)
     }
@@ -755,7 +755,7 @@ private extension YouTubePlayerBar {
             Image(systemName: self.settings.keepYouTubeVideoOnTop ? "pin.fill" : "pin")
                 .font(.system(size: 15, weight: .regular))
                 .frame(width: 14, height: 16)
-                .foregroundStyle(self.settings.keepYouTubeVideoOnTop ? Self.brandAccent : .primary)
+                .foregroundStyle(self.settings.keepYouTubeVideoOnTop ? Self.brandAccent : .secondary)
                 .contentTransition(.symbolEffect(.replace))
         }
         .accessibilityHint(Text(help))

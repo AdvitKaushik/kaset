@@ -19,10 +19,20 @@ enum PackageResourceLookup {
             }
         }
 
-        return NSColor(srgbRed: 1.0, green: 0.0, blue: 0.337, alpha: 1.0)
+        return Self.monochrome(dark: .white, light: .black)
     }()
 
     static let brandAccent = Color(nsColor: Self.brandAccentNSColor)
+
+    static let brandAccentForegroundNSColor = Self.monochrome(dark: .black, light: .white)
+
+    static let brandAccentForeground = Color(nsColor: Self.brandAccentForegroundNSColor)
+
+    static func monochrome(dark: NSColor, light: NSColor) -> NSColor {
+        NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+        }
+    }
 
     private static let bundleSearchRoots: [Bundle] = {
         var bundles: [Bundle] = [Bundle.main]

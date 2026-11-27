@@ -337,7 +337,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                     Image(systemName: self.playerService.currentTrackLikeStatus == .like ? "hand.thumbsup.fill" : "hand.thumbsup")
                         .font(.system(size: 16, weight: .regular))
                         .frame(width: 10, height: 16)
-                        .foregroundStyle(self.playerService.currentTrackLikeStatus == .like ? Self.brandAccent : .primary)
+                        .foregroundStyle(self.playerService.currentTrackLikeStatus == .like ? Self.brandAccent : .secondary)
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .symbolEffect(.bounce, value: self.playerService.currentTrackLikeStatus == .like)
@@ -353,7 +353,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                     Image(systemName: self.playerService.currentTrackLikeStatus == .dislike ? "hand.thumbsdown.fill" : "hand.thumbsdown")
                         .font(.system(size: 16, weight: .regular))
                         .frame(width: 10, height: 16)
-                        .foregroundStyle(self.playerService.currentTrackLikeStatus == .dislike ? Self.brandAccent : .primary)
+                        .foregroundStyle(self.playerService.currentTrackLikeStatus == .dislike ? Self.brandAccent : .secondary)
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .symbolEffect(.bounce, value: self.playerService.currentTrackLikeStatus == .dislike)
@@ -410,7 +410,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: "airplayaudio")
                     .font(.system(size: 16, weight: .regular))
                     .frame(width: 10, height: 16)
-                    .foregroundStyle(self.playerService.isAirPlayConnected ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.playerService.isAirPlayConnected ? Self.brandAccent : .secondary)
                     .contentTransition(.symbolEffect(.replace))
             }
             .background {
@@ -493,7 +493,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: self.repeatIconName)
                     .font(.system(size: 16, weight: .regular))
                     .frame(width: 12, height: 16)
-                    .foregroundStyle(self.playerService.repeatMode == .off ? .primary : Self.brandAccent)
+                    .foregroundStyle(self.playerService.repeatMode == .off ? .secondary : Self.brandAccent)
                     .contentTransition(.symbolEffect(.replace))
             }
             .disabled(self.playerService.currentTrack == nil)
@@ -613,7 +613,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: self.playerService.showLyrics ? "quote.bubble.fill" : "quote.bubble")
                     .font(.system(size: 16, weight: .regular))
                     .frame(width: 10, height: 16)
-                    .foregroundStyle(self.playerService.showLyrics ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.playerService.showLyrics ? Self.brandAccent : .secondary)
                     .contentTransition(.symbolEffect(.replace))
             }
         )
@@ -638,7 +638,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: "list.bullet")
                     .font(.system(size: 16, weight: .regular))
                     .frame(width: 10, height: 16)
-                    .foregroundStyle(self.playerService.showQueue ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.playerService.showQueue ? Self.brandAccent : .secondary)
             }
         )
         .compatGlassID("queue", in: self.playerNamespace)
@@ -657,7 +657,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: self.pictureButtonIcon)
                     .font(.system(size: 15, weight: .regular))
                     .frame(width: 13, height: 14)
-                    .foregroundStyle(self.playerService.showVideo ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.playerService.showVideo ? Self.brandAccent : .secondary)
                     .contentTransition(.symbolEffect(.replace))
             }
         )
@@ -682,7 +682,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
                 Image(systemName: self.playerService.isMiniPlayerVisible ? "macwindow" : "rectangle.inset.bottomright.filled")
                     .font(.system(size: 15, weight: .regular))
                     .frame(width: 15, height: 15)
-                    .foregroundStyle(self.playerService.isMiniPlayerVisible ? Self.brandAccent : .primary)
+                    .foregroundStyle(self.playerService.isMiniPlayerVisible ? Self.brandAccent : .secondary)
                     .contentTransition(.symbolEffect(.replace))
             }
         )
@@ -1024,7 +1024,7 @@ struct PlayerBar: View { // swiftlint:disable:this type_body_length
 
     private var shuffleTint: Color {
         switch self.playerService.shuffleMode {
-        case .off: .primary
+        case .off: .secondary
         case .on, .smart: Self.brandAccent
         }
     }

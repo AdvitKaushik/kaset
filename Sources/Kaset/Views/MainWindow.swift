@@ -753,8 +753,7 @@ struct MainWindow: View { // swiftlint:disable:this type_body_length
 
     private var initializingView: some View {
         VStack(spacing: 16) {
-            CassetteIcon(size: 60)
-                .foregroundStyle(.tint)
+            AppIconView(size: 80)
             ProgressView()
                 .controlSize(.regular)
                 .frame(width: 20, height: 20)

@@ -242,7 +242,7 @@ struct LyricsView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "heart.circle.fill")
-                    .foregroundStyle(.pink)
+                    .foregroundStyle(PackageResourceLookup.brandAccent)
                 Text(summary.mood.capitalized)
                     .font(.subheadline.weight(.medium))
             }
@@ -276,7 +276,7 @@ struct LyricsView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "heart.circle.fill")
-                    .foregroundStyle(.pink)
+                    .foregroundStyle(PackageResourceLookup.brandAccent)
                 if let mood = partial.mood {
                     Text(mood.capitalized)
                         .font(.subheadline.weight(.medium))

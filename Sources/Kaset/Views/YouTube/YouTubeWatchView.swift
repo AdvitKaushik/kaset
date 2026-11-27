@@ -315,14 +315,15 @@ struct YouTubeWatchView: View {
                     : String(localized: "Subscribe")
             )
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(self.viewModel.isSubscribed ? AnyShapeStyle(.primary) : AnyShapeStyle(.white))
+            .foregroundStyle(self.viewModel.isSubscribed ? AnyShapeStyle(.primary) : AnyShapeStyle(PackageResourceLookup.brandAccentForeground))
             .padding(.horizontal, 16)
             .frame(height: 36)
-            .compatGlass(
-                interactive: true,
-                tint: self.viewModel.isSubscribed ? nil : Self.brandAccent,
-                in: Capsule()
-            )
+            .background {
+                if !self.viewModel.isSubscribed {
+                    Capsule().fill(Self.brandAccent)
+                }
+            }
+            .compatGlass(interactive: true, in: Capsule())
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -442,7 +443,7 @@ struct YouTubeWatchView: View {
                 } label: {
                     Text("Show more comments", comment: "Load more comments button")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(PackageResourceLookup.brandAccentForeground)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 6)
                         .background(Self.brandAccent, in: Capsule())
@@ -485,12 +486,13 @@ struct YouTubeWatchView: View {
                     }
                 }
                 .frame(width: 30, height: 30)
-                .foregroundStyle(self.hasCommentDraft ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                .compatGlass(
-                    interactive: true,
-                    tint: self.hasCommentDraft && self.viewModel.canComment ? Self.brandAccent : nil,
-                    in: Circle()
-                )
+                .foregroundStyle(self.hasCommentDraft && self.viewModel.canComment ? AnyShapeStyle(PackageResourceLookup.brandAccentForeground) : AnyShapeStyle(.secondary))
+                .background {
+                    if self.hasCommentDraft, self.viewModel.canComment {
+                        Circle().fill(Self.brandAccent)
+                    }
+                }
+                .compatGlass(interactive: true, in: Circle())
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)

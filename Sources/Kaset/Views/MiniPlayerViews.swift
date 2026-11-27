@@ -697,7 +697,7 @@ struct MiniPlayerWindow: View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.system(size: size, weight: .bold))
-                .foregroundStyle(active ? PackageResourceLookup.brandAccent : .white.opacity(0.90))
+                .foregroundStyle(active ? PackageResourceLookup.brandAccent : .white.opacity(0.55))
                 .frame(width: max(21, size + 7), height: max(21, size + 7))
                 .shadow(color: .black.opacity(0.62), radius: 2, y: 1)
         }

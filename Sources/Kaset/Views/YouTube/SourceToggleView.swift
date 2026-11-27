@@ -50,7 +50,7 @@ struct SourceToggleView: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+        .foregroundStyle(isSelected ? AnyShapeStyle(PackageResourceLookup.brandAccentForeground) : AnyShapeStyle(.secondary))
         .background {
             if isSelected {
                 Capsule()

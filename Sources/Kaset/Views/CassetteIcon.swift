@@ -41,5 +41,5 @@ struct CassetteIcon: View {
 
 #Preview {
     CassetteIcon(size: 80)
-        .foregroundStyle(.pink)
+        .foregroundStyle(.tint)
 }

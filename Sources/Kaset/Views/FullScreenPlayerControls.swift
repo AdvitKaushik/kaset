@@ -143,7 +143,7 @@ struct NowPlayingVolumeControl: View {
             NowPlayingGlassIconButton(
                 systemName: "airplayaudio",
                 label: self.playerService.isAirPlayConnected ? String(localized: "AirPlay Connected") : String(localized: "AirPlay"),
-                tint: self.playerService.isAirPlayConnected ? PackageResourceLookup.brandAccent : nil
+                isSelected: self.playerService.isAirPlayConnected
             ) {
                 HapticService.toggle()
                 self.playerService.showAirPlayPicker(at: self.airPlayAnchor.screenPoint)

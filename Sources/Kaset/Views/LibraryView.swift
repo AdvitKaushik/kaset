@@ -182,7 +182,7 @@ struct LibraryView: View {
                     Capsule()
                         .fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.15))
                 }
-                .foregroundStyle(isSelected ? .white : .primary)
+                .foregroundStyle(isSelected ? PackageResourceLookup.brandAccentForeground : .primary)
         }
         .buttonStyle(.plain)
     }

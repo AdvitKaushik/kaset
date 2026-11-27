@@ -199,7 +199,7 @@ struct SearchView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(self.viewModel.selectedFilter == filter ? Color.accentColor : Color.secondary.opacity(0.2))
-                .foregroundStyle(self.viewModel.selectedFilter == filter ? .white : .primary)
+                .foregroundStyle(self.viewModel.selectedFilter == filter ? PackageResourceLookup.brandAccentForeground : .primary)
                 .clipShape(.capsule)
         }
         .buttonStyle(.chip(isSelected: self.viewModel.selectedFilter == filter))
