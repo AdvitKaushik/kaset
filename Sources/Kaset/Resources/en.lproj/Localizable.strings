@@ -104,3 +104,7 @@
 "Talk to a companion app" = "Talk to a companion app";
 "Request a connection to its companion app." = "Request a connection to its companion app.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "It could read and share information shown while you’re signed in. Only turn it on if you trust it.";
+"App Icon" = "App Icon";
+"Light" = "Light";
+"Dark" = "Dark";
+"Choose the icon Kaset shows in the Dock and app switcher while it’s open" = "Choose the icon Kaset shows in the Dock and app switcher while it’s open";

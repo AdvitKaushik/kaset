@@ -83,6 +83,33 @@ struct SettingsManagerTests {
         #expect(UserDefaults.standard.bool(forKey: SettingsManager.Keys.popOutVideoOnNavigateAway) == true)
     }
 
+    @Test("App icon style defaults to light and loads stored choices")
+    func appIconStyleLoadsStoredChoice() throws {
+        let suiteName = "SettingsManagerTests.appIconStyle.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        #expect(SettingsManager.loadAppIconStyle(from: defaults) == .light)
+
+        defaults.set(AppIconStyle.dark.rawValue, forKey: SettingsManager.Keys.appIconStyle)
+        #expect(SettingsManager.loadAppIconStyle(from: defaults) == .dark)
+
+        defaults.set("neon", forKey: SettingsManager.Keys.appIconStyle)
+        #expect(SettingsManager.loadAppIconStyle(from: defaults) == .light)
+    }
+
+    @Test("Light uses the bundle icon and Dark swaps in the dark Dock image")
+    func appIconStyleDockImages() throws {
+        #expect(AppIconStyle.light.dockIconImageName == nil)
+        let darkName = try #require(AppIconStyle.dark.dockIconImageName)
+        let imageSet = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Sources/Kaset/Resources/Assets.xcassets/\(darkName).imageset/\(darkName).png")
+        #expect(FileManager.default.fileExists(atPath: imageSet.path))
+    }
+
     @Test("Missing showYouTubeControlsOnVideo value loads as true")
     func missingShowYouTubeControlsOnVideoLoadsAsTrue() throws {
         let suiteName = "SettingsManagerTests.showYouTubeControlsOnVideo.missing.\(UUID().uuidString)"

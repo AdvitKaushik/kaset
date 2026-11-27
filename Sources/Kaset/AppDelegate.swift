@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_: Notification) {
         SettingsManager.shared.appearance.apply()
+        SettingsManager.shared.appIconStyle.apply()
     }
 
     func applicationDidFinishLaunching(_: Notification) {

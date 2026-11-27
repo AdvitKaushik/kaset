@@ -683,3 +683,7 @@
 "Talk to a companion app" = "Yardımcı bir uygulamayla iletişim kurma";
 "Request a connection to its companion app." = "Kendi yardımcı uygulamasına bağlantı isteğinde bulunabilir.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Oturum açıkken gösterilen bilgileri okuyabilir ve paylaşabilir. Yalnızca güveniyorsanız etkinleştirin.";
+"App Icon" = "Uygulama Simgesi";
+"Light" = "Açık";
+"Dark" = "Koyu";
+"Choose the icon Kaset shows in the Dock and app switcher while it’s open" = "Kaset açıkken Dock’ta ve uygulama değiştiricide gösterilecek simgeyi seçin";

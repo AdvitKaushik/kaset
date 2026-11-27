@@ -45,6 +45,13 @@ struct GeneralSettingsView: View {
                     }
                 }
                 .help(String(localized: "Choose light or dark mode for Kaset, or match the macOS setting"))
+
+                Picker(String(localized: "App Icon"), selection: self.$settings.appIconStyle) {
+                    ForEach(AppIconStyle.allCases) { style in
+                        Text(style.displayName).tag(style)
+                    }
+                }
+                .help(String(localized: "Choose the icon Kaset shows in the Dock and app switcher while it’s open"))
             } header: {
                 Text(String(localized: "Appearance"))
             }

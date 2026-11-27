@@ -9,6 +9,7 @@ final class SettingsManager {
 
     enum Keys {
         static let appearance = "settings.appearance"
+        static let appIconStyle = "settings.appIconStyle"
         static let appSource = "settings.appSource"
         static let showNowPlayingNotifications = "settings.showNowPlayingNotifications"
         static let defaultLaunchPage = "settings.defaultLaunchPage"
@@ -223,6 +224,14 @@ final class SettingsManager {
             guard self.appearance != oldValue else { return }
             UserDefaults.standard.set(self.appearance.rawValue, forKey: Keys.appearance)
             self.appearance.apply()
+        }
+    }
+
+    var appIconStyle: AppIconStyle {
+        didSet {
+            guard self.appIconStyle != oldValue else { return }
+            UserDefaults.standard.set(self.appIconStyle.rawValue, forKey: Keys.appIconStyle)
+            self.appIconStyle.apply()
         }
     }
 
@@ -446,8 +455,13 @@ final class SettingsManager {
         defaults.string(forKey: Keys.appearance).flatMap(AppAppearance.init(rawValue:)) ?? .system
     }
 
+    static func loadAppIconStyle(from defaults: UserDefaults) -> AppIconStyle {
+        defaults.string(forKey: Keys.appIconStyle).flatMap(AppIconStyle.init(rawValue:)) ?? .default
+    }
+
     private init() {
         self.appearance = Self.loadAppearance(from: UserDefaults.standard)
+        self.appIconStyle = Self.loadAppIconStyle(from: UserDefaults.standard)
         self.showNowPlayingNotifications = UserDefaults.standard.object(forKey: Keys.showNowPlayingNotifications) as? Bool ?? true
         self.hapticFeedbackEnabled = UserDefaults.standard.object(forKey: Keys.hapticFeedbackEnabled) as? Bool ?? true
         self.rememberPlaybackSettings = UserDefaults.standard.object(forKey: Keys.rememberPlaybackSettings) as? Bool ?? false

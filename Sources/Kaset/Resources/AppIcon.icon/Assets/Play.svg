@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="glyph" x1="305" y1="227" x2="798" y2="797" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2C2C2E"/>
+      <stop offset="0.55" stop-color="#111113"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <path d="M 421.67 294.55 L 681.31 444.45 Q 798.31 512.00 681.31 579.55 L 421.67 729.45 Q 304.67 797.00 304.67 661.90 L 304.67 362.10 Q 304.67 227.00 421.67 294.55 Z" fill="url(#glyph)"/>
+</svg>

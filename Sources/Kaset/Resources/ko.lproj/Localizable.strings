@@ -683,3 +683,7 @@
 "Talk to a companion app" = "도우미 앱과 통신";
 "Request a connection to its companion app." = "확장 프로그램의 도우미 앱에 연결을 요청합니다.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "로그인한 동안 표시되는 정보를 읽고 공유할 수 있습니다. 신뢰할 수 있는 경우에만 켜세요.";
+"App Icon" = "앱 아이콘";
+"Light" = "라이트";
+"Dark" = "다크";
+"Choose the icon Kaset shows in the Dock and app switcher while it’s open" = "Kaset이 열려 있는 동안 Dock과 앱 전환기에 표시할 아이콘을 선택합니다";

@@ -683,3 +683,7 @@
 "Talk to a companion app" = "Communiceren met een bijbehorende app";
 "Request a connection to its companion app." = "Een verbinding aanvragen met de bijbehorende app.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "De extensie zou informatie kunnen lezen en delen die wordt getoond terwijl je bent ingelogd. Schakel deze alleen in als je de extensie vertrouwt.";
+"App Icon" = "App-symbool";
+"Light" = "Licht";
+"Dark" = "Donker";
+"Choose the icon Kaset shows in the Dock and app switcher while it’s open" = "Kies het symbool dat Kaset in het Dock en de appkiezer toont terwijl het geopend is";

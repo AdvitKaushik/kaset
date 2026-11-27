@@ -683,3 +683,7 @@
 "Talk to a companion app" = "Comunicarse con una app complementaria";
 "Request a connection to its companion app." = "Solicitar una conexión con su app complementaria.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Podría leer y compartir la información que se muestra mientras tienes la sesión iniciada. Actívala solo si confías en ella.";
+"App Icon" = "Icono de la app";
+"Light" = "Claro";
+"Dark" = "Oscuro";
+"Choose the icon Kaset shows in the Dock and app switcher while it’s open" = "Elige el icono que Kaset muestra en el Dock y en el selector de apps mientras está abierta";
