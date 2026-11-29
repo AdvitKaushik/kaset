@@ -3,8 +3,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_BUNDLE="${ROOT_DIR}/.build/app/Kaset.app"
-APP_PROCESS_PATTERN="Kaset.app/Contents/MacOS/Kaset"
+APP_BUNDLE="${ROOT_DIR}/.build/app/Playback.app"
+APP_PROCESS_PATTERN="Playback.app/Contents/MacOS/Kaset"
 DEBUG_PROCESS_PATTERN="${ROOT_DIR}/.build/debug/Kaset"
 RELEASE_PROCESS_PATTERN="${ROOT_DIR}/.build/release/Kaset"
 LOCK_KEY="$(printf '%s' "${ROOT_DIR}" | shasum -a 256 | cut -c1-8)"
@@ -119,7 +119,7 @@ done
 
 acquire_lock
 
-log "==> Killing existing Kaset instances"
+log "==> Killing existing Playback instances"
 kill_all_kaset
 
 if [[ "${RUN_LINT}" == "1" ]]; then
@@ -142,7 +142,7 @@ fi
 
 for _ in {1..10}; do
   if pgrep -f "${APP_PROCESS_PATTERN}" >/dev/null 2>&1; then
-    log "✅ Kaset is running."
+    log "✅ Playback is running."
     exit 0
   fi
   sleep 0.4

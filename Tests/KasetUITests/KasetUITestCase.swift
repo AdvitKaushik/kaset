@@ -77,7 +77,7 @@ class KasetUITestCase: XCTestCase {
 
         continueAfterFailure = false
 
-        let appURL = URL(fileURLWithPath: "/Applications/Kaset.app")
+        let appURL = URL(fileURLWithPath: "/Applications/Playback.app")
         if FileManager.default.fileExists(atPath: appURL.path) {
             self.app = XCUIApplication(url: appURL)
         } else {

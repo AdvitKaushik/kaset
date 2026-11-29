@@ -11,6 +11,7 @@ CONF=${1:-release}
 SIGNING_MODE=${KASET_SIGNING:-dev}
 SKIP_MAIN_ASSETS=${KASET_SKIP_MAIN_ASSETS:-0}
 APP_NAME="Kaset"
+DISPLAY_NAME="Playback"
 RELEASE_BUNDLE_ID="com.sertacozercan.Kaset"
 if [[ "$(printf '%s' "$CONF" | tr '[:upper:]' '[:lower:]')" == "debug" ]]; then
   BUNDLE_ID="${RELEASE_BUNDLE_ID}.debug"
@@ -20,7 +21,7 @@ fi
 DEVELOPMENT_LOCALIZATION="en"
 MIN_MACOS_VERSION="15.4"
 BUILD_DIR="$ROOT/.build/app"
-APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
+APP_BUNDLE="$BUILD_DIR/$DISPLAY_NAME.app"
 
 APP_INTENTS_PROTOCOLS="$ROOT/Scripts/app-intents-const-protocols.json"
 APP_INTENTS_SWIFT_FLAGS=(
@@ -568,9 +569,9 @@ ${APP_LOCALIZATIONS_PLIST}
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>${APP_NAME}</string>
+    <string>${DISPLAY_NAME}</string>
     <key>CFBundleDisplayName</key>
-    <string>${APP_NAME}</string>
+    <string>${DISPLAY_NAME}</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

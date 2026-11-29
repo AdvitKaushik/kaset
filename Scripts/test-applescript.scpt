@@ -7,7 +7,7 @@ on displayResult(commandName, result)
 	end if
 end displayResult
 
-tell application "Kaset"
+tell application "Playback"
 
 	log "========================================="
 	log "Kaset AppleScript Commands Test"

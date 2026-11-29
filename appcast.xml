@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
     <channel>
-        <title>Kaset Updates</title>
+        <title>Playback Updates</title>
         <link>https://github.com/AdvitKaushik/kaset/releases</link>
-        <description>Most recent updates for this custom build of Kaset, a native macOS YouTube Music client.</description>
+        <description>Most recent updates for Playback, a custom build of Kaset, the native macOS YouTube Music client.</description>
         <language>en</language>
 
         <item>

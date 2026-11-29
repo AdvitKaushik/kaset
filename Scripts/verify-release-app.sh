@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-APP_PATH="$ROOT/.build/app/Kaset.app"
+APP_PATH="$ROOT/.build/app/Playback.app"
 REQUIRE_DEVELOPER_ID=false
 EXPECTED_BUNDLE_ID="com.sertacozercan.Kaset"
 
@@ -20,7 +20,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     --help|-h)
       cat <<USAGE
-Usage: Scripts/verify-release-app.sh [--require-developer-id] [--bundle-id ID] [path/to/Kaset.app]
+Usage: Scripts/verify-release-app.sh [--require-developer-id] [--bundle-id ID] [path/to/Playback.app]
 
 Checks:
   - Info.plist contains Sparkle's sandboxed installer launcher key

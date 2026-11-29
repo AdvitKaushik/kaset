@@ -109,7 +109,7 @@ struct AppLocalizationTests {
                 bundle: bundle,
                 locale: locale
             ) ==
-                "Kasets Audio konnte nicht erfasst werden (Status -50). Prüfe die Berechtigung für Bildschirm- und Systemaudioaufnahme in den Systemeinstellungen."
+                "Playbacks Audio konnte nicht erfasst werden (Status -50). Prüfe die Berechtigung für Bildschirm- und Systemaudioaufnahme in den Systemeinstellungen."
         )
 
         #expect(try self.sourceCatalogValue(key: "Scroll %@ left", localeIdentifier: "de") == "%1$@ nach links scrollen")

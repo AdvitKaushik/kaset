@@ -345,7 +345,7 @@ struct KasetApp: App {
                 .disabled(!self.updaterService.canCheckForUpdates)
             }
 
-            CommandMenu("Playback") {
+            CommandMenu("Controls") {
                 Button(self.activePlayerIsPlaying ? "Pause" : "Play") {
                     if self.playbackArbiter.routesMediaKeysToVideo {
                         self.youtubePlayerService.playPause()

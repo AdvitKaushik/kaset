@@ -188,7 +188,7 @@ jobs:
           if [ "${{ steps.import_cert.outputs.signing_mode }}" = "developer-id" ]; then
             VERIFY_ARGS+=(--require-developer-id)
           fi
-          Scripts/verify-release-app.sh "${VERIFY_ARGS[@]}" .build/app/Kaset.app
+          Scripts/verify-release-app.sh "${VERIFY_ARGS[@]}" .build/app/Playback.app
 
       - name: Cache Homebrew
         id: cache-homebrew
@@ -204,10 +204,10 @@ jobs:
 
       - name: Create DMG
         run: |
-          APP_PATH=".build/app/Kaset.app"
+          APP_PATH=".build/app/Playback.app"
 
           if [ ! -d "$APP_PATH" ]; then
-            echo "Error: Could not find Kaset.app"
+            echo "Error: Could not find Playback.app"
             exit 1
           fi
 
@@ -239,9 +239,9 @@ jobs:
             --window-pos 200 120 \
             --window-size 660 400 \
             --icon-size 100 \
-            --icon "Kaset.app" 180 190 \
+            --icon "Playback.app" 180 190 \
             --app-drop-link 480 190 \
-            --hide-extension "Kaset.app" \
+            --hide-extension "Playback.app" \
             --no-internet-enable \
             kaset.dmg \
             "$APP_PATH"
@@ -442,10 +442,10 @@ jobs:
             auto_updates true
             depends_on macos: :sequoia
 
-            app "Kaset.app"
+            app "Playback.app"
 
             postflight_steps do
-              run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Kaset.app"], sudo: false
+              run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Playback.app"], sudo: false
             end
 
             zap trash: [

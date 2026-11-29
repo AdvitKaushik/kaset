@@ -7,7 +7,7 @@ enum WhatsNewProvider {
     static let fallbackCollection: [WhatsNew] = [
         WhatsNew(
             version: "1.0.0",
-            title: "What's New in Kaset",
+            title: "What's New in Playback",
             features: [
                 .init(
                     icon: "play.circle.fill",
@@ -147,7 +147,7 @@ enum WhatsNewProvider {
         let versionString = tagName.hasPrefix("v") ? String(tagName.dropFirst()) : tagName
         let version = WhatsNew.Version(stringLiteral: versionString)
         let name = json["name"] as? String
-        let title = name ?? "What's New in Kaset \(versionString)"
+        let title = name ?? "What's New in Playback \(versionString)"
 
         return WhatsNew(
             version: version,
