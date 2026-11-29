@@ -235,7 +235,7 @@ jobs:
           fi
 
           create-dmg \
-            --volname "Kaset" \
+            --volname "Playback" \
             --window-pos 200 120 \
             --window-size 660 400 \
             --icon-size 100 \
