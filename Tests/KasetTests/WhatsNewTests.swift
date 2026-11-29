@@ -246,7 +246,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v1.0.0" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v1.0.0" {
                 body = [
                     "tag_name": "v1.0.0",
                     "name": "What's New in Kaset 1.0.0",
@@ -299,7 +299,7 @@ struct WhatsNewProviderTests {
             let statusCode: Int
 
             switch url.path {
-            case "/repos/sozercan/kaset/releases/latest":
+            case "/repos/AdvitKaushik/playback/releases/latest":
                 body = [
                     "tag_name": "v0.13.0",
                     "name": "What's New in Kaset 0.13.0",
@@ -350,7 +350,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v0.12.0" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v0.12.0" {
                 body = [
                     "tag_name": "v0.12.0",
                     "name": "What's New in Kaset 0.12.0",
@@ -401,7 +401,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v0.12.0" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v0.12.0" {
                 body = [
                     "tag_name": "v0.13.0",
                     "name": "What's New in Kaset 0.13.0",
@@ -452,7 +452,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v2.5" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v2.5" {
                 body = [
                     "tag_name": "v2.5",
                     "name": "What's New in Kaset 2.5",
@@ -503,7 +503,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v1.0.0-beta.1" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v1.0.0-beta.1" {
                 body = [
                     "tag_name": "v1.0.0-beta.1",
                     "name": "1.0.0-beta.1",
@@ -554,7 +554,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v1.2.3" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v1.2.3" {
                 body = [
                     "tag_name": "v1.2.3",
                     "name": "What's New in Kaset 1.2.3",
@@ -604,7 +604,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v0.7.0" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v0.7.0" {
                 body = [
                     "tag_name": "v0.7.0",
                     "name": "What's New in Kaset 0.7.0",
@@ -680,7 +680,7 @@ struct WhatsNewProviderTests {
             let body: [String: Any]
             let statusCode: Int
 
-            if url.path == "/repos/sozercan/kaset/releases/tags/v0.8.0" {
+            if url.path == "/repos/AdvitKaushik/playback/releases/tags/v0.8.0" {
                 body = [
                     "tag_name": "v0.8.0",
                     "name": "What's New in Kaset 0.8.0",

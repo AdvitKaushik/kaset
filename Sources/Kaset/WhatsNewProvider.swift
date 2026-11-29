@@ -1,8 +1,8 @@
 import Foundation
 
 enum WhatsNewProvider {
-    private static let owner = "sozercan"
-    private static let repo = "kaset"
+    private static let owner = "AdvitKaushik"
+    private static let repo = "playback"
 
     static let fallbackCollection: [WhatsNew] = [
         WhatsNew(

@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
     <channel>
         <title>Playback Updates</title>
-        <link>https://github.com/AdvitKaushik/kaset/releases</link>
+        <link>https://github.com/AdvitKaushik/playback/releases</link>
         <description>Most recent updates for Playback, a custom build of Kaset, the native macOS YouTube Music client.</description>
         <language>en</language>
 
         <item>
             <title>Version 1.0.1</title>
-            <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/kaset/releases/tag/v1.0.1</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/playback/releases/tag/v1.0.1</sparkle:releaseNotesLink>
             <pubDate>Sun, 29 Nov 2026 09:34:24 +0000</pubDate>
             <enclosure
-                url="https://github.com/AdvitKaushik/kaset/releases/download/v1.0.1/Playback-1.0.1.dmg"
+                url="https://github.com/AdvitKaushik/playback/releases/download/v1.0.1/Playback-1.0.1.dmg"
                 sparkle:version="3"
                 sparkle:shortVersionString="1.0.1"
                 length="33261841"
@@ -22,10 +22,10 @@
 
         <item>
             <title>Version 1.0.0</title>
-            <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/kaset/releases/tag/v1.0.0</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/playback/releases/tag/v1.0.0</sparkle:releaseNotesLink>
             <pubDate>Fri, 27 Nov 2026 19:29:31 +0000</pubDate>
             <enclosure
-                url="https://github.com/AdvitKaushik/kaset/releases/download/v1.0.0/Kaset-1.0.0.zip"
+                url="https://github.com/AdvitKaushik/playback/releases/download/v1.0.0/Kaset-1.0.0.zip"
                 sparkle:version="2"
                 sparkle:shortVersionString="1.0.0"
                 length="33100756"

@@ -604,7 +604,7 @@ ${APP_LOCALIZATIONS_PLIST}
     </array>
 
     <key>SUFeedURL</key>
-    <string>https://raw.githubusercontent.com/AdvitKaushik/kaset/main/appcast.xml</string>
+    <string>https://raw.githubusercontent.com/AdvitKaushik/playback/main/appcast.xml</string>
     <key>SUPublicEDKey</key>
     <string>VunBKaEIXVPNc26oxKwHQ0sbAN3Ayc1lTj5Mzlcmf+k=</string>
     <key>SUEnableAutomaticChecks</key>
