@@ -1,37 +1,59 @@
-<h1 align="center">Kaset</h1>
-
-<p align="center">A native macOS client for YouTube Music and YouTube, built with Swift and SwiftUI.</p>
-
 <p align="center">
-  <a href="https://trendshift.io/repositories/16570?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-16570"><img src="https://trendshift.io/api/badge/repositories/16570" alt="sozercan/kaset | Trendshift" width="200" height="44"/></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/playback-icon-dark.png">
+    <img src="docs/playback-icon.png" alt="Playback app icon" width="128" height="128">
+  </picture>
 </p>
 
-<table>
-  <tr>
-    <th>YouTube Music</th>
-    <th>YouTube</th>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshot-ytm.png" alt="Kaset YouTube Music screenshot"></td>
-    <td><img src="docs/screenshot-yt.png" alt="Kaset YouTube screenshot"></td>
-  </tr>
-</table>
+<h1 align="center">Playback</h1>
+
+<p align="center">A native macOS app for YouTube Music and YouTube, built with Swift and SwiftUI.</p>
+
+<p align="center">
+  <a href="https://github.com/AdvitKaushik/playback/releases/latest"><strong>Download the latest release</strong></a>
+</p>
+
+Playback is a customized build of [Kaset](https://github.com/sozercan/kaset). It keeps everything Kaset does and adds a YouTube-style watch page, a black-and-white look, and its own releases and updates.
+
+## What's New in Playback
+
+### YouTube watch page
+
+- 🎬 **YouTube-style layout** — The video, title and comments sit on the left with related videos in a column on the right. The video resizes to fit the window, so it never runs off the screen, and narrow windows stack related videos above the comments.
+- 🎛️ **Controls on the video** — Playback controls sit on the video itself and fade out while it plays, instead of in a bar at the bottom of the window. Turn this off in Settings → YouTube → Show Controls on Video.
+- 🌌 **Ambient glow** — The watch page is black, with a soft glow drawn from the video spilling out around the player. Choose Soft, Glow, or Live, which follows the video as it plays, in Settings → YouTube.
+- 💬 **Captions that make room** — Subtitles slide up above the controls while they're showing, and back down when they fade, in the main window, the pop-out player, and full screen.
+- 🔍 **Sharper video** — Fixes soft, slightly blurry video on non-Retina (1×) displays.
+
+### Look and feel
+
+- ▶️ **New app icon** — A black-and-white Liquid Glass play button. Pick Light or Dark in Settings → General → App Icon; the loading screen and What's New window use it too.
+- ⚫️ **Monochrome interface** — The pink accent is replaced with white in dark mode and black in light mode, with on/off controls dimmed when off so their state stays clear.
+- 🎚️ **Controls menu** — The menu bar's player menu is called Controls, next to the Playback app menu.
+
+### Releases and updates
+
+- 💿 **Disk image installer** — Each release ships as a DMG: open it and drag Playback into Applications.
+- 🔄 **Updates from this repository** — Playback checks this repository for new releases and offers to install them. Updates are signed with this repository's own key, so it never switches to the official Kaset app.
+- 📰 **Release notes in the app** — The What's New window shows this repository's release notes.
 
 ## Features
+
+Everything from Kaset is included.
 
 ### Music & Video
 
 - 🎵 **Native macOS Experience** — Apple Music-style UI with Liquid Glass player bars, clean sidebar navigation, and a source toggle for Music ↔ YouTube
 - 🎧 **YouTube Music Support** — Full playback of DRM-protected YouTube Music content via your existing Premium subscription
-- ▶️ **[YouTube Support](docs/youtube.md)** — Browse regular YouTube recommendations, search, subscriptions, Shorts, Watch Later, history, comments, and video playback with native controls, captions, quality selection, and picture in picture
+- ▶️ **[YouTube Support](docs/youtube.md)** — Browse YouTube recommendations, search, subscriptions, Shorts, Watch Later, history, comments, and video playback with native controls, captions, quality selection, a pop-out player, and full screen
 
-### Playback
+### Listening
 
 - 🎚️ **Equalizer** — System-wide 6-band parametric EQ with Spotify-style presets, applied to WebKit playback output
 - 📜 **Lyrics** — View plain and synced lyrics with line-by-line highlighting when timing data is available, plus AI-powered explanations and mood analysis on macOS 26+
 - 📃 **Queue Management** — View, reorder, shuffle, and clear your playback queue
-- 🔀 **Smart Shuffle** — Beyond plain shuffle: blends suggested tracks into the queue based on what you're playing, with cadence and how many are queued ahead configurable in Settings
-- 🔊 **Background Audio** — Music continues playing when the window is closed; stops on quit
+- 🔀 **Smart Shuffle** — Blends suggested tracks into the queue based on what you're playing, with cadence and look-ahead configurable in Settings
+- 🔊 **Background Audio** — Music keeps playing when the window is closed and stops when you quit
 - 🎶 **Track Notifications** — Get notified when a new track starts playing
 
 ### Library & Discovery
@@ -44,45 +66,45 @@
 
 ### macOS Integration
 
-- 🎛️ **System Integration** — Now Playing in Control Center, media key support, Dock menu controls
+- 🎛️ **System Integration** — Now Playing in Control Center, media key support, and Dock menu controls
 - ✨ **Apple Intelligence** — On-device AI for natural language commands, lyrics explanations, and playlist refinement on macOS 26+
 - ⌨️ **[Keyboard Shortcuts](docs/keyboard-shortcuts.md)** — Full keyboard control for playback, navigation, and more
 - 📳 **Haptic Feedback** — Tactile feedback on Force Touch trackpads for player controls and navigation
 - 📣 **Share** — Share songs, playlists, albums, and artists via the native macOS share sheet
-- 🌍 **Localized** — UI available in 18 languages (Arabic, Chinese (Simplified), Chinese (Traditional), Dutch, English, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, Ukrainian); change under Settings → General → Language
+- 🌍 **Localized** — UI available in 18 languages (Arabic, Chinese (Simplified), Chinese (Traditional), Dutch, English, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, Ukrainian); change it in Settings → General → Language
 
 ### Automation & Extensibility
 
 - 🧩 **[Extensions](docs/extensions.md)** — Load WebKit Web Extensions, including [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) and [SponsorBlock](https://github.com/ajayyy/SponsorBlock)
 - 🔗 **[URL Scheme](docs/url-scheme.md)** — Open songs directly with `kaset://play?v=VIDEO_ID`; app-targeted YouTube watch and `youtu.be` links play in YouTube mode
 - ⚡️ **[Shortcuts, Siri & Spotlight](docs/shortcuts.md)** — Native actions to play music, playlists, and albums, control playback, and rate songs; Siri phrases; Library playlists and albums in Spotlight
-- 🤖 **[AppleScript Support](docs/applescript.md)** — Automate playback with scripts, Raycast, Alfred, and Shortcuts
+- 🤖 **[AppleScript Support](docs/applescript.md)** — Automate playback with `tell application "Playback"` from scripts, Raycast, Alfred, and Shortcuts
 
 ## Requirements
 
-- macOS 15.4 or later
+- macOS 15.4 or later, on an Apple silicon or Intel Mac
 - Apple Intelligence features require macOS 26.0 or later
-- [Google](https://accounts.google.com) account for YouTube Music and YouTube personalization
+- A [Google](https://accounts.google.com) account for YouTube Music and YouTube personalization
 
 ## Installation
 
 ### Download
 
-1. Go to the [latest release](https://github.com/sozercan/kaset/releases/latest) page.
-2. Under **Assets**, click the file whose name ends in `.dmg` to download it.
+1. Go to the [latest release](https://github.com/AdvitKaushik/playback/releases/latest) page.
+2. Under **Assets**, download the file whose name ends in `.dmg`.
 3. Open the downloaded `.dmg` file from your **Downloads** folder.
-4. In the window that appears, drag the **Kaset** icon onto the **Applications** folder.
-5. Open **Kaset** from your **Applications** folder.
+4. In the window that appears, drag the **Playback** icon onto the **Applications** folder.
+5. Open **Playback** from your **Applications** folder.
 
-### Opening Kaset for the First Time
+### Opening Playback for the First Time
 
-Kaset isn't signed or notarized by Apple, so the first time you open it, macOS shows a warning that the app can't be verified. This is expected. Use **one** of the options below to allow it. You only need to do this once.
+Playback isn't notarized by Apple, so the first time you open it, macOS shows a warning that the app can't be verified. This is expected. Use **one** of the options below to allow it. You only need to do this once.
 
 **Option 1: System Settings (no Terminal needed)**
 
-1. Try to open Kaset once, then close the warning by clicking **Done**.
+1. Try to open Playback once, then close the warning by clicking **Done**.
 2. Open **System Settings** and go to **Privacy & Security**.
-3. Scroll down to the **Security** section and click **Open Anyway** next to Kaset.
+3. Scroll down to the **Security** section and click **Open Anyway** next to Playback.
 4. Click **Open Anyway** again in the pop-up, then enter your password or use Touch ID.
 
 **Option 2: Terminal**
@@ -91,27 +113,65 @@ Kaset isn't signed or notarized by Apple, so the first time you open it, macOS s
 2. Copy the command below, paste it into the Terminal window, and press Return:
 
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Kaset.app
+   xattr -dr com.apple.quarantine /Applications/Playback.app
    ```
 
-3. Open Kaset from your **Applications** folder as usual.
+3. Open Playback from your **Applications** folder as usual.
 
-### Homebrew
+### Updates
 
-If you already use [Homebrew](https://brew.sh), you can install Kaset with:
+Playback checks this repository for updates once a day and offers to install new versions. To check right away, choose **Playback → Check for Updates…** from the menu bar. Your sign-in and settings carry over between versions.
+
+### Notes
+
+- Playback is a development build of Kaset (bundle ID `com.sertacozercan.Kaset.debug`). It keeps its own sign-in and settings, separate from the official Kaset app, so you can run both.
+- Development builds store your sign-in cookies in Playback's Application Support folder instead of the Keychain.
+
+## Building from Source
+
+You need Xcode 26 or later (Swift 6.2).
 
 ```bash
-brew install sozercan/repo/kaset
+git clone https://github.com/AdvitKaushik/playback.git
+cd playback
+swift build
 ```
 
-Homebrew handles the security warning for you, so you can skip the steps above.
+Package the app and launch it from `.build/app/Playback.app`:
 
-## Contributing
+```bash
+./Scripts/compile_and_run.sh
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, architecture, and coding guidelines.
+Run the unit tests:
 
-We welcome AI-assisted contributions! You can submit traditional PRs or **prompt requests** — share the AI prompt that generates your changes, and maintainers can review the intent before running the code. See the [AI-Assisted Contributions](CONTRIBUTING.md#ai-assisted-contributions--prompt-requests) section for details.
+```bash
+swift test --skip KasetUITests --no-parallel
+```
+
+Build the designed installer disk image from a packaged app:
+
+```bash
+./Scripts/make-dmg.sh .build/app/Playback.app Playback.dmg
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture and coding guidelines. The code keeps Kaset's internal names, such as the `Kaset` module and `Sources/Kaset`, so changes from the original project are easier to bring in.
+
+## Publishing a Release
+
+Releases are signed with a Sparkle key stored in the maintainer's Keychain under the account `kaset-fork`. To publish a new version:
+
+1. Raise `MARKETING_VERSION` and `BUILD_NUMBER` in `version.env`, then commit.
+2. Build a universal app: `ARCHES="arm64 x86_64" ./Scripts/build-app.sh debug`
+3. Build the disk image: `./Scripts/make-dmg.sh .build/app/Playback.app Playback-<version>.dmg`
+4. Sign it: `.build/artifacts/sparkle/Sparkle/bin/sign_update --account kaset-fork Playback-<version>.dmg`
+5. Create a GitHub release tagged `v<version>` with the DMG attached.
+6. Add an entry to the top of `appcast.xml` with the version, build number, download URL, length and signature, then push to `main`.
+
+## Credits
+
+Playback is built on [Kaset](https://github.com/sozercan/kaset) by sozercan and its contributors, released under the [MIT License](LICENSE).
 
 ## Disclaimer
 
-Kaset is an unofficial application and not affiliated with YouTube or Google Inc. in any way. "YouTube", "YouTube Music" and the "YouTube Logo" are registered trademarks of Google Inc.
+Playback is an unofficial application and is not affiliated with YouTube or Google Inc. in any way. "YouTube", "YouTube Music" and the "YouTube Logo" are registered trademarks of Google Inc.
