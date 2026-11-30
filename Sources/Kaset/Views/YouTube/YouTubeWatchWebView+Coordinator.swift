@@ -286,6 +286,7 @@ extension YouTubeWatchWebView {
                 completionHandler: nil
             )
             YouTubeWatchWebView.shared.reapplyCaptionLift()
+            YouTubeWatchWebView.shared.reapplyCaptionStyle()
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

@@ -14,11 +14,15 @@ struct YouTubeInlineControlsVisibilityTests {
         #expect(Self.shouldShow(isPlaying: false))
     }
 
-    @Test("Each interaction keeps the controls visible during playback")
+    @Test("Recent pointer activity or an open control popup keeps the controls visible during playback")
     func interactionsKeepControlsVisible() {
         #expect(Self.shouldShow(isRecentlyActive: true))
-        #expect(Self.shouldShow(isPointerOverControls: true))
         #expect(Self.shouldShow(isControlPopupOpen: true))
+    }
+
+    @Test("Controls hide after five seconds without pointer movement")
+    func idleDelayIsFiveSeconds() {
+        #expect(YouTubeInlineControlsVisibility.idleDelay == .seconds(5))
     }
 
     @Test("VoiceOver or Tabbing with Keyboard Navigation keeps the controls reachable during playback")
@@ -52,14 +56,12 @@ struct YouTubeInlineControlsVisibilityTests {
     private static func shouldShow(
         isPlaying: Bool = true,
         isRecentlyActive: Bool = false,
-        isPointerOverControls: Bool = false,
         isControlPopupOpen: Bool = false,
         isAssistiveNavigationActive: Bool = false
     ) -> Bool {
         YouTubeInlineControlsVisibility.shouldShow(
             isPlaying: isPlaying,
             isRecentlyActive: isRecentlyActive,
-            isPointerOverControls: isPointerOverControls,
             isControlPopupOpen: isControlPopupOpen,
             isAssistiveNavigationActive: isAssistiveNavigationActive
         )

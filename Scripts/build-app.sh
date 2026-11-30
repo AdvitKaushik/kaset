@@ -377,6 +377,8 @@ resign_executable_ad_hoc() {
   mv "$staged" "$binary"
 }
 
+ARCHES="${ARCH_LIST[*]}" "$ROOT/Scripts/build-rust-core.sh"
+
 echo "🔨 Building $APP_NAME ($CONF) for ${ARCH_LIST[*]}..."
 
 rm -rf "$BUILD_DIR"

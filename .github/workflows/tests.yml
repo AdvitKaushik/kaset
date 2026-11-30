@@ -77,6 +77,11 @@ jobs:
       - name: Clear SPM binary artifacts cache
         run: rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts
 
+      - name: Build Rust core
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          Scripts/build-rust-core.sh
+
       - name: Run unit tests
         run: |
           if [ "${{ matrix.os }}" = "macos-26" ]; then

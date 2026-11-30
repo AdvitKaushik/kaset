@@ -20,8 +20,9 @@ Playback is a customized build of [Kaset](https://github.com/sozercan/kaset). It
 ### YouTube watch page
 
 - 🎬 **YouTube-style layout** — The video, title and comments sit on the left with related videos in a column on the right. The video resizes to fit the window, so it never runs off the screen, and narrow windows stack related videos above the comments.
-- 🎛️ **Controls on the video** — Playback controls sit on the video itself and fade out while it plays, instead of in a bar at the bottom of the window. Turn this off in Settings → YouTube → Show Controls on Video.
+- 🎛️ **Controls on the video** — Playback controls sit on the video itself instead of in a bar at the bottom of the window. While a video plays, they hide along with the pointer once it has been still for 5 seconds, in the main window, the pop-out player and full screen. Turn this off in Settings → YouTube → Show Controls on Video.
 - 🌌 **Ambient glow** — The watch page is black, with a soft glow drawn from the video spilling out around the player. Choose Soft, Glow, or Live, which follows the video as it plays, in Settings → YouTube.
+- 🔤 **Subtitle styles** — Subtitles match your Mac's caption style from System Settings → Accessibility → Captions, or pick your own font, weight, size, colors and text edge in Settings → YouTube → Subtitles, with a live preview.
 - 💬 **Captions that make room** — Subtitles slide up above the controls while they're showing, and back down when they fade, in the main window, the pop-out player, and full screen.
 - 🔍 **Sharper video** — Fixes soft, slightly blurry video on non-Retina (1×) displays.
 
@@ -129,13 +130,16 @@ Playback checks this repository for updates once a day and offers to install new
 
 ## Building from Source
 
-You need Xcode 26 or later (Swift 6.2).
+You need Xcode 26 or later (Swift 6.2) and [Rust](https://rustup.rs). Parts of Playback's parsing are written in Rust; see [ADR-0053](docs/adr/0053-rust-core.md).
 
 ```bash
 git clone https://github.com/AdvitKaushik/playback.git
 cd playback
+Scripts/build-rust-core.sh
 swift build
 ```
+
+Run `Scripts/build-rust-core.sh` again after changing anything in `rust/playback-core`. Universal builds need both Rust targets: `rustup target add aarch64-apple-darwin x86_64-apple-darwin`.
 
 Package the app and launch it from `.build/app/Playback.app`:
 
@@ -147,6 +151,7 @@ Run the unit tests:
 
 ```bash
 swift test --skip KasetUITests --no-parallel
+cargo test --manifest-path rust/playback-core/Cargo.toml
 ```
 
 Build the designed installer disk image from a packaged app:

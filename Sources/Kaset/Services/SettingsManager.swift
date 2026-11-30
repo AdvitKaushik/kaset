@@ -36,6 +36,8 @@ final class SettingsManager {
         static let popOutVideoOnNavigateAway = "settings.popOutVideoOnNavigateAway"
         static let autoAdvanceShorts = "settings.autoAdvanceShorts"
         static let showYouTubeControlsOnVideo = "settings.showYouTubeControlsOnVideo"
+        static let subtitleStyleSource = "settings.subtitleStyleSource"
+        static let subtitleStylePreferences = "settings.subtitleStylePreferences"
         static let swipeToGoBackEnabled = "settings.swipeToGoBackEnabled"
         static let hiddenPlayerBarControls = "settings.hiddenPlayerBarControls"
         static let hiddenYouTubePlayerBarControls = "settings.hiddenYouTubePlayerBarControls"
@@ -459,6 +461,25 @@ final class SettingsManager {
         }
     }
 
+    var subtitleStyleSource: SubtitleStyleSource {
+        didSet {
+            self.defaults.set(self.subtitleStyleSource.rawValue, forKey: Keys.subtitleStyleSource)
+        }
+    }
+
+    var subtitleStylePreferences: SubtitleStylePreferences {
+        didSet {
+            self.defaults.set(self.subtitleStylePreferences.encoded(), forKey: Keys.subtitleStylePreferences)
+        }
+    }
+
+    var resolvedSubtitleStyle: NativeCaptionStyle {
+        switch self.subtitleStyleSource {
+        case .system: NativeCaptionStyle.current()
+        case .custom: self.subtitleStylePreferences.captionStyle
+        }
+    }
+
     var resolvedAmbientStyle: AmbientBackdropStyle {
         Self.resolveAmbientStyle(
             enabled: self.ambientBackdropEnabled,
@@ -575,6 +596,9 @@ final class SettingsManager {
         self.popOutVideoOnNavigateAway = defaults.object(forKey: Keys.popOutVideoOnNavigateAway) as? Bool ?? true
         self.autoAdvanceShorts = defaults.object(forKey: Keys.autoAdvanceShorts) as? Bool ?? true
         self.showYouTubeControlsOnVideo = Self.loadShowYouTubeControlsOnVideo(from: defaults)
+        self.subtitleStyleSource = defaults.string(forKey: Keys.subtitleStyleSource)
+            .flatMap(SubtitleStyleSource.init(rawValue:)) ?? .system
+        self.subtitleStylePreferences = SubtitleStylePreferences.decode(defaults.data(forKey: Keys.subtitleStylePreferences))
         self.swipeToGoBackEnabled = Self.loadSwipeToGoBackEnabled(from: defaults)
         self.hiddenPlayerBarControls = Self.loadHiddenControls(forKey: Keys.hiddenPlayerBarControls, from: defaults)
         self.hiddenYouTubePlayerBarControls = Self.loadHiddenControls(

@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 enum YouTubeInlineControlsVisibility {
-    static let idleDelay: Duration = .seconds(3)
+    static let idleDelay: Duration = .seconds(5)
 
     static let captionLift: CGFloat = 68
 
@@ -13,13 +13,11 @@ enum YouTubeInlineControlsVisibility {
     static func shouldShow(
         isPlaying: Bool,
         isRecentlyActive: Bool,
-        isPointerOverControls: Bool,
         isControlPopupOpen: Bool,
         isAssistiveNavigationActive: Bool
     ) -> Bool {
         !isPlaying
             || isRecentlyActive
-            || isPointerOverControls
             || isControlPopupOpen
             || isAssistiveNavigationActive
     }
@@ -159,7 +157,6 @@ private struct YouTubeInlineVideoControlsModifier: ViewModifier {
         YouTubeInlineControlsVisibility.shouldShow(
             isPlaying: self.youtubePlayer.isPlaying,
             isRecentlyActive: self.isRecentlyActive,
-            isPointerOverControls: self.isPointerOverControls,
             isControlPopupOpen: self.isVolumeOverlayPresented || self.isMenuOpen,
             isAssistiveNavigationActive: self.isVoiceOverEnabled || self.isKeyboardNavigating
         )

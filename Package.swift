@@ -26,6 +26,7 @@ let package = Package(
             name: "Kaset",
             dependencies: [
                 "YouTubeAskCore",
+                "PlaybackCoreFFI",
                 .product(name: "Sparkle", package: "Sparkle"),
             ],
             exclude: [
@@ -61,6 +62,10 @@ let package = Package(
                 .swiftLanguageMode(.v6),
                 .enableExperimentalFeature("StrictConcurrency"),
             ]
+        ),
+        .binaryTarget(
+            name: "PlaybackCoreFFI",
+            path: "rust/build/PlaybackCoreFFI.xcframework"
         ),
         .executableTarget(
             name: "APIExplorer",

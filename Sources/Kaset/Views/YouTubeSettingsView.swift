@@ -36,6 +36,8 @@ struct YouTubeSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            SubtitleStyleSettingsSection(settings: self.settings)
+
             Section {
                 Toggle(String(localized: "Auto-Advance Shorts"), isOn: self.$settings.autoAdvanceShorts)
                     .help(String(localized: "Move to the next Short when the current one ends."))

@@ -26,9 +26,11 @@ enum YouTubeVideoWindowLevelPolicy {
 
     static func shouldShowChrome(
         isWindowHovered: Bool,
-        isVolumeOverlayPresented: Bool
+        isVolumeOverlayPresented: Bool,
+        isPlaying: Bool = false,
+        isRecentlyActive: Bool = true
     ) -> Bool {
-        isWindowHovered || isVolumeOverlayPresented
+        isVolumeOverlayPresented || (isWindowHovered && (!isPlaying || isRecentlyActive))
     }
 
     static func collectionBehavior(
@@ -533,6 +535,9 @@ private struct YouTubeVideoWindowContent: View {
     @State private var settings = SettingsManager.shared
     @State private var isHovering = false
     @State private var isVolumeOverlayPresented = false
+    @State private var isMenuOpen = false
+    @State private var isRecentlyActive = false
+    @State private var pointer = PointerIdleTracker()
 
     private static let dragStripHeight: CGFloat = 36
 
@@ -570,30 +575,81 @@ private struct YouTubeVideoWindowContent: View {
         .background(.black)
         .ignoresSafeArea()
         .environment(\.usesLegacyMacOS15UI, self.settings.useLegacyMacOS15UI)
-        .onHover { hovering in
-            withAnimation(.easeInOut(duration: 0.18)) {
-                self.isHovering = hovering
+        .onContinuousHover { phase in
+            switch phase {
+            case let .active(location):
+                if !self.isHovering {
+                    self.isHovering = true
+                }
+                guard location != self.pointer.lastLocation else { return }
+                self.pointer.lastLocation = location
+                self.registerActivity()
+            case .ended:
+                self.pointer.lastLocation = nil
+                self.isHovering = false
+                self.isRecentlyActive = false
             }
-            YouTubeVideoWindowController.shared.setWindowChromeVisible(
-                hovering || self.isVolumeOverlayPresented
-            )
+        }
+        .task(id: self.isRecentlyActive) {
+            await self.hideWhenIdle()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)) { _ in
+            self.isMenuOpen = self.isHovering
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSMenu.didEndTrackingNotification)) { _ in
+            self.isMenuOpen = false
+            if self.isHovering {
+                self.registerActivity()
+            }
         }
         .onChange(of: self.isVolumeOverlayPresented) { _, isPresented in
-            YouTubeVideoWindowController.shared.setWindowChromeVisible(
-                self.isHovering || isPresented
-            )
+            if !isPresented, self.isHovering {
+                self.registerActivity()
+            }
         }
+        .animation(.easeInOut(duration: 0.18), value: self.showsWindowChrome)
         .onChange(of: self.showsWindowChrome, initial: true) { _, showsChrome in
+            YouTubeVideoWindowController.shared.setWindowChromeVisible(showsChrome)
             YouTubeWatchWebView.shared.setCaptionLift(
                 YouTubeInlineControlsVisibility.captionLift(controlsVisible: showsChrome)
             )
+            if !showsChrome, self.isHovering, NSApp.isActive {
+                NSCursor.setHiddenUntilMouseMoves(true)
+            }
         }
     }
 
     private var showsWindowChrome: Bool {
         YouTubeVideoWindowLevelPolicy.shouldShowChrome(
             isWindowHovered: self.isHovering,
-            isVolumeOverlayPresented: self.isVolumeOverlayPresented
+            isVolumeOverlayPresented: self.isVolumeOverlayPresented || self.isMenuOpen,
+            isPlaying: self.youtubePlayer.isPlaying,
+            isRecentlyActive: self.isRecentlyActive
         )
     }
+
+    private func registerActivity() {
+        self.pointer.lastActivity = .now
+        if !self.isRecentlyActive {
+            self.isRecentlyActive = true
+        }
+    }
+
+    private func hideWhenIdle() async {
+        guard self.isRecentlyActive else { return }
+        while true {
+            let deadline = self.pointer.lastActivity + YouTubeInlineControlsVisibility.idleDelay
+            guard await (try? Task.sleep(until: deadline, clock: .continuous)) != nil else { return }
+            if ContinuousClock.now >= self.pointer.lastActivity + YouTubeInlineControlsVisibility.idleDelay {
+                break
+            }
+        }
+        self.isRecentlyActive = false
+    }
+}
+
+@MainActor
+private final class PointerIdleTracker {
+    var lastActivity = ContinuousClock.now
+    var lastLocation: CGPoint?
 }

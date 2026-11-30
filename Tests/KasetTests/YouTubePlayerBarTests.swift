@@ -87,6 +87,34 @@ struct YouTubePlayerBarTests {
         ))
     }
 
+    @Test("Detached controls hide over a playing video once the pointer has been still")
+    func detachedControlsHideWhenPointerIsStill() {
+        #expect(!YouTubeVideoWindowLevelPolicy.shouldShowChrome(
+            isWindowHovered: true,
+            isVolumeOverlayPresented: false,
+            isPlaying: true,
+            isRecentlyActive: false
+        ))
+        #expect(YouTubeVideoWindowLevelPolicy.shouldShowChrome(
+            isWindowHovered: true,
+            isVolumeOverlayPresented: false,
+            isPlaying: true,
+            isRecentlyActive: true
+        ))
+        #expect(YouTubeVideoWindowLevelPolicy.shouldShowChrome(
+            isWindowHovered: true,
+            isVolumeOverlayPresented: false,
+            isPlaying: false,
+            isRecentlyActive: false
+        ))
+        #expect(YouTubeVideoWindowLevelPolicy.shouldShowChrome(
+            isWindowHovered: true,
+            isVolumeOverlayPresented: true,
+            isPlaying: true,
+            isRecentlyActive: false
+        ))
+    }
+
     @Test("Chapter segments resolve explicit, next-chapter, and duration end times")
     func chapterSegmentsResolveEndTimes() throws {
         let chapters = [

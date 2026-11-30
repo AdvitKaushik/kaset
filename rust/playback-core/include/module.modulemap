@@ -1,0 +1,4 @@
+module PlaybackCoreFFI {
+    header "playback_core.h"
+    export *
+}

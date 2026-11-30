@@ -25,10 +25,14 @@ Kaset is a native macOS client for YouTube Music and YouTube, written in Swift 6
 ## Build & Code Quality
 
 ```bash
+Scripts/build-rust-core.sh               # Build the Rust core (rust/playback-core) once, and after changing it
 swift build                              # Build
 swift test --skip KasetUITests --no-parallel  # Unit tests, serial like CI (UI tests live in a separate Xcode project)
 swiftlint --strict && swiftformat .      # Lint & format
+cargo test --manifest-path rust/playback-core/Cargo.toml  # Rust core tests
 ```
+
+Pure parsing logic is moving into a Rust core, one parser at a time; see [ADR-0053](docs/adr/0053-rust-core.md). `swift build` fails until `Scripts/build-rust-core.sh` has produced `rust/build/PlaybackCoreFFI.xcframework`.
 
 A code change is done when these pass for the code you touched. Stay CLI-first; use Xcode or `xcodebuild` only for UI tests, runtime debugging, screenshots, or scheme-specific investigation.
 

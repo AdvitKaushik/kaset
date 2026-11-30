@@ -18,6 +18,25 @@ struct SettingsManagerTests {
         return IsolatedSettings(manager: SettingsManager(defaults: defaults), defaults: defaults, suiteName: suiteName)
     }
 
+    @Test("Subtitle style defaults to the system style and persists custom choices")
+    func subtitleStylePersists() throws {
+        let isolated = try self.makeIsolatedManager()
+        defer { isolated.defaults.removePersistentDomain(forName: isolated.suiteName) }
+        #expect(isolated.manager.subtitleStyleSource == .system)
+        #expect(isolated.manager.subtitleStylePreferences == .default)
+
+        var preferences = SubtitleStylePreferences.default
+        preferences.font = .rounded
+        preferences.size = 1.4
+        isolated.manager.subtitleStyleSource = .custom
+        isolated.manager.subtitleStylePreferences = preferences
+
+        let reloaded = SettingsManager(defaults: isolated.defaults)
+        #expect(reloaded.subtitleStyleSource == .custom)
+        #expect(reloaded.subtitleStylePreferences == preferences)
+        #expect(reloaded.resolvedSubtitleStyle == preferences.captionStyle)
+    }
+
     @Test("LaunchPage has correct display names")
     func launchPageDisplayNames() {
         #expect(SettingsManager.LaunchPage.home.displayName == "Home")

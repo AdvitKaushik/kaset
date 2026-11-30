@@ -47,6 +47,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-spm-api-explorer-
 
+      - name: Build Rust core
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          Scripts/build-rust-core.sh
+
       - name: Build api-explorer
         run: swift build -c release --product api-explorer
 

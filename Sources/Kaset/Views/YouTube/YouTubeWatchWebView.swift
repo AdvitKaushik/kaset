@@ -22,6 +22,7 @@ final class YouTubeWatchWebView {
 
     var pendingSeek: Double?
     var captionLift: CGFloat = 0
+    var captionStyleObserver: (any NSObjectProtocol)?
 
     private var loadGeneration = 0
 
@@ -81,6 +82,7 @@ final class YouTubeWatchWebView {
         #endif
 
         self.webView = newWebView
+        self.observeCaptionStyle()
         if let previousContainer {
             self.ensureInHierarchy(container: previousContainer)
         }

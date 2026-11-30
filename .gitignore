@@ -56,3 +56,5 @@ TEMP_*
 build/
 .codex/environments/environment.toml
 Build
+
+rust/playback-core/target/

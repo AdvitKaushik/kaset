@@ -1147,6 +1147,26 @@ extension YouTubeWatchWebView {
         self.webView?.evaluateJavaScript(Self.captionLiftScript(points: self.captionLift), completionHandler: nil)
     }
 
+    func reapplyCaptionStyle() {
+        self.webView?.evaluateJavaScript(
+            SettingsManager.shared.resolvedSubtitleStyle.injectionScript,
+            completionHandler: nil
+        )
+    }
+
+    func observeCaptionStyle() {
+        guard self.captionStyleObserver == nil else { return }
+        self.captionStyleObserver = NotificationCenter.default.addObserver(
+            forName: NativeCaptionStyle.settingsChangedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.reapplyCaptionStyle()
+            }
+        }
+    }
+
     nonisolated static func clampedCaptionLift(_ points: CGFloat) -> CGFloat {
         points.isFinite ? max(points, 0).rounded() : 0
     }

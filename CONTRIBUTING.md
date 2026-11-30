@@ -17,6 +17,9 @@ Thank you for your interest in contributing! This document provides guidelines a
 git clone https://github.com/sozercan/kaset.git
 cd kaset
 
+# Build the Rust core once (needs Rust from https://rustup.rs)
+Scripts/build-rust-core.sh
+
 # Build from command line
 swift build
 
