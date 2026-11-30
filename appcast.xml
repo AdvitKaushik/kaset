@@ -7,6 +7,20 @@
         <language>en</language>
 
         <item>
+            <title>Version 1.0.2</title>
+            <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/playback/releases/tag/v1.0.2</sparkle:releaseNotesLink>
+            <pubDate>Mon, 30 Nov 2026 07:17:48 +0000</pubDate>
+            <enclosure
+                url="https://github.com/AdvitKaushik/playback/releases/download/v1.0.2/Playback-1.0.2.dmg"
+                sparkle:version="4"
+                sparkle:shortVersionString="1.0.2"
+                length="35856460"
+                type="application/octet-stream"
+                sparkle:edSignature="ijcRFuR9jhsfPd14UueB54M4v4ekTAgeOPO79c8zVxzQVQsXpCiANTNp54kFlUw5DsEAwUoHDnAw/vw70WcWDg=="/>
+            <sparkle:minimumSystemVersion>15.4</sparkle:minimumSystemVersion>
+        </item>
+
+        <item>
             <title>Version 1.0.1</title>
             <sparkle:releaseNotesLink>https://github.com/AdvitKaushik/playback/releases/tag/v1.0.1</sparkle:releaseNotesLink>
             <pubDate>Sun, 29 Nov 2026 09:34:24 +0000</pubDate>
