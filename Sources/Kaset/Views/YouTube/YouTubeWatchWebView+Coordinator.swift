@@ -33,6 +33,8 @@ extension YouTubeWatchWebView {
                 self.handleStateUpdate(body, documentGeneration: messageDocumentGeneration)
             case "VIDEO_ENDED":
                 self.handleVideoEnded(body, documentGeneration: messageDocumentGeneration)
+            case "TOGGLE_FULLSCREEN":
+                YouTubeVideoWindowController.shared.toggleFullView(for: self.playerService)
             default:
                 return
             }
@@ -277,6 +279,10 @@ extension YouTubeWatchWebView {
                     if (window.__kasetExtractVideo) { window.__kasetExtractVideo(); }
                 })();
                 """,
+                completionHandler: nil
+            )
+            webView.evaluateJavaScript(
+                YouTubeWatchWebView.playbackRateScript(rate: self.playerService.playbackRate),
                 completionHandler: nil
             )
             YouTubeWatchWebView.shared.reapplyCaptionLift()

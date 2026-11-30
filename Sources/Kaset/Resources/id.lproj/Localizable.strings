@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "Equalizer sedang memproses output audio Playback.";
 "Error: %@" = "Error: %@";
 "Exit Guest Mode" = "Keluar dari Mode Tamu";
+"Exit full view" = "Keluar dari tampilan penuh";
 "Explain lyrics with AI" = "Jelaskan lirik dengan AI";
 "Explicit" = "Eksplisit";
 "Explore" = "Jelajah";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback berfungsi tanpa login untuk penelusuran, pencarian, dan pemutaran publik. Masuk untuk mengakses koleksi musik pribadi.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback berfungsi tanpa login untuk pencarian, penemuan, dan pemutaran YouTube publik. Masuk untuk mengakses koleksi video pribadi.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback tidak dapat menghapus data masuk yang tersimpan dengan aman. Coba lagi sebelum masuk kembali.";
+"Playback speed" = "Kecepatan pemutaran";
 "Sign-In Temporarily Unavailable" = "Masuk sementara tidak tersedia";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback tidak dapat membaca data masuk yang tersimpan. Coba lagi untuk memulihkan sesi Anda.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback tidak dapat menghapus data masuk yang tersimpan. Coba keluar lagi sebelum menutup aplikasi.";
@@ -266,6 +268,7 @@
 "Lounge" = "Lounge";
 "Lyrics" = "Lirik";
 "Media Keys" = "Tombol Media";
+"Mini Player" = "Mini Player";
 "Minimize" = "Minimalkan";
 "Mix" = "Mix";
 "Mix tracks" = "Trek mix";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "Tampilkan notifikasi saat trek baru mulai diputar";
 "Show a soft color glow, drawn from the video, behind the player" = "Tampilkan cahaya warna lembut dari video di belakang pemutar";
 "Show All" = "Tampilkan Semua";
+"Show All Controls" = "Tampilkan Semua Kontrol";
 "Show Controls on Video" = "Tampilkan Kontrol di Video";
+"Show in Player Bar" = "Tampilkan di Bilah Pemutar";
 "Show Large Artwork" = "Tampilkan Artwork Besar";
 "Show Lyrics" = "Tampilkan Lirik";
 "Show more comments" = "Tampilkan lebih banyak komentar";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "Berkomunikasi dengan aplikasi pendamping";
 "Request a connection to its companion app." = "Meminta koneksi ke aplikasi pendampingnya.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Ekstensi ini dapat membaca dan membagikan informasi yang ditampilkan saat Anda masuk. Aktifkan hanya jika Anda memercayainya.";
+
+"Reply" = "Balas";
+"Reply to comment" = "Balas komentar";
+"Add a reply…" = "Tambahkan balasan…";
+"Post reply" = "Posting balasan";
+"You" = "Anda";
+"App Mode" = "Mode Aplikasi";
+"Choose whether to show YouTube Music, YouTube, or both" = "Pilih apakah akan menampilkan YouTube Music, YouTube, atau keduanya";
+"Music & YouTube" = "Musik & YouTube";
+"Music Only" = "Hanya Musik";
+"YouTube Only" = "Hanya YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "YouTube Music dinonaktifkan di pengaturan Mode Aplikasi Playback.";
+"Applying..." = "Menerapkan...";
+"Remove Suggested Tracks" = "Hapus Lagu yang Disarankan";
+"This playlist cannot be edited." = "Playlist ini tidak dapat diedit.";
+"Selected tracks cannot be removed from this playlist." = "Lagu yang dipilih tidak dapat dihapus dari playlist ini.";
+"Could not remove all suggested tracks from the playlist." = "Tidak dapat menghapus semua lagu yang disarankan dari playlist.";
+"Couldn't send feedback to YouTube." = "Tidak dapat mengirim masukan ke YouTube.";
+"Video settings" = "Setelan video";
+"Audio track" = "Trek audio";
+"Recent searches" = "Penelusuran terbaru";
+"YouTube search history" = "Histori penelusuran YouTube";
+"Manage" = "Kelola";
+"Review and delete YouTube search history in your Google Account" = "Tinjau dan hapus histori penelusuran YouTube di Akun Google Anda";
+"Remove from search history" = "Hapus dari histori penelusuran";
+"Remove “%@” from search history" = "Hapus “%@” dari histori penelusuran";
+"Couldn't update YouTube search history." = "Tidak dapat memperbarui histori penelusuran YouTube.";
+"Swipe to Go Back" = "Geser untuk Kembali";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "Geser ke kanan pada trackpad untuk kembali ke halaman sebelumnya, menggunakan gerakan Gesek antarhalaman dari Pengaturan Sistem";
+"Auto-Advance Shorts" = "Lanjutkan Shorts Otomatis";
+"Move to the next Short when the current one ends." = "Pindah ke Short berikutnya saat yang sedang diputar selesai.";
+
 "App Icon" = "Ikon Aplikasi";
 "Light" = "Terang";
 "Dark" = "Gelap";

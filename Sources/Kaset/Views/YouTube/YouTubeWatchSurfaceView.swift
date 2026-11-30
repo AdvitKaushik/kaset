@@ -88,4 +88,15 @@ final class YouTubeWatchContainerView: NSView {
         guard self.window != nil else { return bleedFrame.integral }
         return self.backingAlignedRect(bleedFrame, options: .alignAllEdgesOutward)
     }
+
+    static func pixelAlignedBounds(_ bounds: NSRect, backingScaleFactor: CGFloat) -> NSRect {
+        let scale = max(backingScaleFactor, 1.0)
+        guard bounds.width > 0, bounds.height > 0 else { return .zero }
+        let minX = ceil(bounds.minX * scale) / scale
+        let minY = ceil(bounds.minY * scale) / scale
+        let maxX = floor(bounds.maxX * scale) / scale
+        let maxY = floor(bounds.maxY * scale) / scale
+        guard maxX > minX, maxY > minY else { return .zero }
+        return NSRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
 }

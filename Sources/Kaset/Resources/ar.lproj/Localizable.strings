@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "يعالج المعادل إخراج الصوت من Playback.";
 "Error: %@" = "خطأ: %@";
 "Exit Guest Mode" = "الخروج من وضع الضيف";
+"Exit full view" = "إنهاء العرض الكامل";
 "Explain lyrics with AI" = "شرح الكلمات بالذكاء الاصطناعي";
 "Explicit" = "صريح";
 "Explore" = "استكشاف";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "يعمل Playback من دون تسجيل دخول للتصفح العام والبحث والتشغيل. سجّل الدخول للوصول إلى مجموعات الموسيقى الشخصية.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "يعمل Playback من دون تسجيل دخول للبحث العام في YouTube والاكتشاف والتشغيل. سجّل الدخول للوصول إلى مجموعات الفيديو الشخصية.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "تعذّر على Playback مسح بيانات تسجيل الدخول المحفوظة بأمان. أعد المحاولة قبل تسجيل الدخول مرة أخرى.";
+"Playback speed" = "سرعة التشغيل";
 "Sign-In Temporarily Unavailable" = "تسجيل الدخول غير متاح مؤقتًا";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "تعذّر على Playback قراءة بيانات تسجيل الدخول المحفوظة. أعد المحاولة لاستعادة جلستك.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "تعذّر على Playback إزالة بيانات تسجيل الدخول المحفوظة. حاول تسجيل الخروج مرة أخرى قبل إنهاء التطبيق.";
@@ -266,6 +268,7 @@
 "Lounge" = "لاونج";
 "Lyrics" = "كلمات الأغنية";
 "Media Keys" = "مفاتيح الوسائط";
+"Mini Player" = "المشغّل المصغّر";
 "Minimize" = "تصغير";
 "Mix" = "مزيج";
 "Mix tracks" = "مقاطع المزيج";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "إظهار إشعار عند بدء تشغيل مقطع جديد";
 "Show a soft color glow, drawn from the video, behind the player" = "إظهار توهج لوني ناعم مستمد من الفيديو خلف المشغّل";
 "Show All" = "عرض الكل";
+"Show All Controls" = "إظهار كل عناصر التحكم";
 "Show Controls on Video" = "إظهار عناصر التحكم على الفيديو";
+"Show in Player Bar" = "إظهار في شريط المشغّل";
 "Show Large Artwork" = "إظهار العمل الفني الكبير";
 "Show Lyrics" = "إظهار الكلمات";
 "Show more comments" = "إظهار المزيد من التعليقات";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "التواصل مع تطبيق مرافق";
 "Request a connection to its companion app." = "طلب الاتصال بالتطبيق المرافق لها.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "قد تتمكن من قراءة المعلومات المعروضة أثناء تسجيل دخولك ومشاركتها. لا تفعّلها إلا إذا كنت تثق بها.";
+
+"Reply" = "رد";
+"Reply to comment" = "الرد على التعليق";
+"Add a reply…" = "إضافة رد…";
+"Post reply" = "نشر الرد";
+"You" = "أنت";
+"App Mode" = "وضع التطبيق";
+"Choose whether to show YouTube Music, YouTube, or both" = "اختر إظهار YouTube Music أو YouTube أو كليهما";
+"Music & YouTube" = "الموسيقى وYouTube";
+"Music Only" = "الموسيقى فقط";
+"YouTube Only" = "YouTube فقط";
+"YouTube Music is disabled in Kaset's App Mode settings." = "تم تعطيل YouTube Music في إعدادات وضع التطبيق في Playback.";
+"Applying..." = "جارٍ التطبيق...";
+"Remove Suggested Tracks" = "إزالة المقاطع المقترحة";
+"This playlist cannot be edited." = "لا يمكن تعديل قائمة التشغيل هذه.";
+"Selected tracks cannot be removed from this playlist." = "لا يمكن إزالة المقاطع المحددة من قائمة التشغيل هذه.";
+"Could not remove all suggested tracks from the playlist." = "تعذرت إزالة جميع المقاطع المقترحة من قائمة التشغيل.";
+"Couldn't send feedback to YouTube." = "تعذّر إرسال الملاحظات إلى YouTube.";
+"Video settings" = "إعدادات الفيديو";
+"Audio track" = "المسار الصوتي";
+"Recent searches" = "عمليات البحث الأخيرة";
+"YouTube search history" = "سجل البحث على YouTube";
+"Manage" = "إدارة";
+"Review and delete YouTube search history in your Google Account" = "راجِع سجل البحث على YouTube واحذفه في حسابك على Google";
+"Remove from search history" = "إزالة من سجل البحث";
+"Remove “%@” from search history" = "إزالة ”%@“ من سجل البحث";
+"Couldn't update YouTube search history." = "تعذّر تحديث سجل البحث على YouTube.";
+"Swipe to Go Back" = "اسحب للرجوع";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "اسحب إلى اليمين على لوحة التتبع للعودة إلى الصفحة السابقة، باستخدام إيماءة التنقل بين الصفحات من إعدادات النظام";
+"Auto-Advance Shorts" = "التقدم التلقائي في Shorts";
+"Move to the next Short when the current one ends." = "الانتقال إلى المقطع القصير التالي عند انتهاء المقطع الحالي.";
+
 "App Icon" = "أيقونة التطبيق";
 "Light" = "فاتح";
 "Dark" = "داكن";

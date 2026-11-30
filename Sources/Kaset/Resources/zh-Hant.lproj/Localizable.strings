@@ -158,6 +158,7 @@
 "Equalizer is processing Kaset's audio output." = "等化器正在處理 Playback 的音訊輸出。";
 "Error: %@" = "錯誤：%@";
 "Exit Guest Mode" = "結束訪客模式";
+"Exit full view" = "結束全螢幕檢視";
 "Expand Ask Gemini" = "展開詢問 Gemini";
 "Explain lyrics with AI" = "用 AI 解讀歌詞";
 "Explicit" = "限制級";
@@ -219,6 +220,7 @@
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback 無法移除已儲存的登入資料。請在結束前重新嘗試登出。";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback 無法安全地清除已儲存的登入資料。請重試後再登入。";
 "Number %lld, %@" = "第 %1$lld 名，%2$@";
+"Playback speed" = "播放速度";
 "Sign-In Temporarily Unavailable" = "暫時無法登入";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback 無法讀取已儲存的登入資料。請重試以還原工作階段。";
 "Kaset creates fresh AI sessions per request. Refresh the status if Apple Intelligence finishes downloading or becomes available while the app is open." = "Playback 會為每個請求建立全新的 AI 工作階段。如果 Apple Intelligence 在應用程式執行期間完成下載或變為可用，請重新整理狀態。";
@@ -273,6 +275,7 @@
 "Lounge" = "慵懶";
 "Lyrics" = "歌詞";
 "Media Keys" = "媒體鍵";
+"Mini Player" = "迷你播放器";
 "Minimize" = "縮到最小";
 "Mix" = "合輯";
 "Mix tracks" = "合輯曲目";
@@ -442,7 +445,9 @@
 "Shorts" = "Shorts";
 "Shorts from your feed appear here." = "你的動態中的 Shorts 會顯示在這裡。";
 "Show All" = "顯示全部";
+"Show All Controls" = "顯示所有控制項目";
 "Show Controls on Video" = "在影片上顯示控制項目";
+"Show in Player Bar" = "在播放列中顯示";
 "Show Large Artwork" = "顯示大尺寸封面";
 "Show Lyrics" = "顯示歌詞";
 "Show Now Playing Notifications" = "顯示正在播放通知";
@@ -682,6 +687,38 @@
 "Talk to a companion app" = "與配套應用程式通訊";
 "Request a connection to its companion app." = "要求連線到其配套應用程式。";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "它可能會讀取並分享你登入期間顯示的資訊。請僅在你信任它時啟用。";
+
+"Reply" = "回覆";
+"Reply to comment" = "回覆留言";
+"Add a reply…" = "新增回覆…";
+"Post reply" = "發布回覆";
+"You" = "你";
+"App Mode" = "應用程式模式";
+"Choose whether to show YouTube Music, YouTube, or both" = "選擇顯示 YouTube Music、YouTube 或兩者同時顯示";
+"Music & YouTube" = "音樂與 YouTube";
+"Music Only" = "僅音樂";
+"YouTube Only" = "僅 YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "已在 Playback 的應用程式模式設定中停用 YouTube Music。";
+"Applying..." = "正在套用...";
+"Remove Suggested Tracks" = "移除建議曲目";
+"This playlist cannot be edited." = "無法編輯此播放清單。";
+"Selected tracks cannot be removed from this playlist." = "無法從此播放清單中移除所選曲目。";
+"Could not remove all suggested tracks from the playlist." = "無法從播放清單中移除所有建議曲目。";
+"Couldn't send feedback to YouTube." = "無法向 YouTube 傳送意見回饋。";
+"Video settings" = "影片設定";
+"Audio track" = "音軌";
+"Recent searches" = "最近搜尋";
+"YouTube search history" = "YouTube 搜尋紀錄";
+"Manage" = "管理";
+"Review and delete YouTube search history in your Google Account" = "在 Google 帳戶中查看及刪除 YouTube 搜尋紀錄";
+"Remove from search history" = "從搜尋紀錄中移除";
+"Remove “%@” from search history" = "從搜尋紀錄中移除「%@」";
+"Couldn't update YouTube search history." = "無法更新 YouTube 搜尋紀錄。";
+"Swipe to Go Back" = "滑動以返回";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "使用「系統設定」中的「在頁面之間滑動」手勢，在觸控式軌跡板上向右滑動即可返回上一頁";
+"Auto-Advance Shorts" = "自動播放下一個 Shorts";
+"Move to the next Short when the current one ends." = "目前的 Shorts 播放結束後跳到下一個。";
+
 "App Icon" = "App 圖像";
 "Light" = "淺色";
 "Dark" = "深色";

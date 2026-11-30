@@ -60,6 +60,14 @@ enum YouTubeVideoWindowFullscreenPhase: Equatable {
     var blocksWindowedControls: Bool {
         self != .windowed
     }
+
+    var isTransitioning: Bool {
+        self == .entering || self == .exiting
+    }
+
+    static func settled(isFullScreen: Bool) -> Self {
+        isFullScreen ? .fullscreen : .windowed
+    }
 }
 
 @MainActor
@@ -70,6 +78,7 @@ final class YouTubeVideoWindowController {
     private var hostingView: NSHostingView<AnyView>?
     private weak var youtubePlayerService: YouTubePlayerService?
     private var isClosing = false
+    private var isPoppingOutToFullView = false
     private let frameAutosaveKey = "KasetYouTubeVideoWindow"
 
     private static let minContentSize = NSSize(width: 512, height: 288)
@@ -78,6 +87,9 @@ final class YouTubeVideoWindowController {
 
     private var fullscreenIntent = YouTubeVideoWindowFullscreenIntentState()
 
+    private var fullViewSourceFrame: NSRect?
+    private var usesTransientFullViewFrame = false
+
     private init() {}
 
     func show(youtubePlayerService: YouTubePlayerService, authService: AuthService) {
@@ -85,6 +97,7 @@ final class YouTubeVideoWindowController {
 
         if let existingWindow = self.window {
             self.isClosing = false
+            self.fullViewSourceFrame = nil
             existingWindow.title = youtubePlayerService.currentVideo?.title ?? "YouTube"
             self.syncWindowState()
             existingWindow.orderFront(nil)
@@ -118,27 +131,23 @@ final class YouTubeVideoWindowController {
             minContentSize: Self.minContentSize,
             onDidFailToEnterFullScreen: { [weak self] window in
                 self?.handleFailedFullscreenEntry(window)
+            },
+            onDidFailToExitFullScreen: { [weak self] window in
+                self?.handleFailedFullscreenExit(window)
             }
         )
         self.resizeGuard = resizeGuard
         window.delegate = resizeGuard
         window.contentMinSize = Self.minContentSize
         window.backgroundColor = .black
-        window.setFrameAutosaveName(self.frameAutosaveKey)
         window.identifier = NSUserInterfaceItemIdentifier(AccessibilityID.YouTubeContent.videoWindow)
 
-        if !window.setFrameUsingName(self.frameAutosaveKey) {
-            self.positionAtDefaultLocation(window: window)
-        }
-        let currentContent = window.contentRect(forFrameRect: window.frame).size
-        let normalized = YouTubeVideoWindowResizeGuard.normalizedContentSize(
-            for: currentContent,
-            minContentSize: Self.minContentSize
-        )
-        if abs(currentContent.width - normalized.width) > 1
-            || abs(currentContent.height - normalized.height) > 1
-        {
-            window.setContentSize(normalized)
+        if let sourceFrame = self.fullViewSourceFrame {
+            self.fullViewSourceFrame = nil
+            self.usesTransientFullViewFrame = true
+            window.setFrame(sourceFrame, display: false)
+        } else {
+            self.applySavedFrame(to: window)
         }
 
         window.orderFront(nil)
@@ -210,21 +219,57 @@ final class YouTubeVideoWindowController {
     }
 
     @objc private func windowDidExitFullScreen(_ notification: Notification) {
+        let returnsInline = self.fullscreenIntent.consumeReturnInlineOnExit()
         if let window = notification.object as? NSWindow {
-            self.applyFrameAutosaveTransition(.didExitFullScreen, to: window)
+            if !returnsInline {
+                self.leaveTransientFullViewFrame(window)
+            }
+            if !self.usesTransientFullViewFrame {
+                self.applyFrameAutosaveTransition(.didExitFullScreen, to: window)
+            }
             self.applyDesiredWindowedLevel(to: window)
         }
         self.youtubePlayerService?.windowFullscreenPhase = .windowed
-        if self.fullscreenIntent.consumeReturnInlineOnExit() {
+        if returnsInline {
             self.youtubePlayerService?.requestPopIn()
         }
     }
 
     private func handleFailedFullscreenEntry(_ window: NSWindow) {
+        self.leaveTransientFullViewFrame(window)
         self.applyFrameAutosaveTransition(.didFailToEnterFullScreen, to: window)
         self.fullscreenIntent.cancelReturnInlineOnExit()
         self.applyDesiredWindowedLevel(to: window)
         self.youtubePlayerService?.windowFullscreenPhase = .windowed
+    }
+
+    private func handleFailedFullscreenExit(_ window: NSWindow) {
+        self.youtubePlayerService?.windowFullscreenPhase = .settled(
+            isFullScreen: window.styleMask.contains(.fullScreen)
+        )
+    }
+
+    private func applySavedFrame(to window: NSWindow) {
+        window.setFrameAutosaveName(self.frameAutosaveKey)
+        if !window.setFrameUsingName(self.frameAutosaveKey) {
+            self.positionAtDefaultLocation(window: window)
+        }
+        let currentContent = window.contentRect(forFrameRect: window.frame).size
+        let normalized = YouTubeVideoWindowResizeGuard.normalizedContentSize(
+            for: currentContent,
+            minContentSize: Self.minContentSize
+        )
+        if abs(currentContent.width - normalized.width) > 1
+            || abs(currentContent.height - normalized.height) > 1
+        {
+            window.setContentSize(normalized)
+        }
+    }
+
+    private func leaveTransientFullViewFrame(_ window: NSWindow) {
+        guard self.usesTransientFullViewFrame else { return }
+        self.usesTransientFullViewFrame = false
+        self.applySavedFrame(to: window)
     }
 
     private func applyFrameAutosaveTransition(
@@ -252,6 +297,24 @@ final class YouTubeVideoWindowController {
         window.toggleFullScreen(nil)
     }
 
+    func toggleFullView(for player: YouTubePlayerService) {
+        guard !self.isPoppingOutToFullView,
+              !player.windowFullscreenPhase.isTransitioning
+        else { return }
+        if player.surfaceLocation == .inline {
+            self.fullViewSourceFrame = Self.inlineVideoScreenFrame()
+            player.popOutToWindow()
+            self.isPoppingOutToFullView = true
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(250))
+                self.isPoppingOutToFullView = false
+                self.toggleFullscreen(returnInlineOnExit: true)
+            }
+        } else {
+            self.toggleFullscreen()
+        }
+    }
+
     func setWindowChromeVisible(_ visible: Bool) {
         guard let window = self.window else { return }
         for buttonType in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
@@ -271,7 +334,7 @@ final class YouTubeVideoWindowController {
     }
 
     private func saveFrameIfRestorable(_ window: NSWindow) {
-        guard !window.styleMask.contains(.fullScreen) else { return }
+        guard !window.styleMask.contains(.fullScreen), !self.usesTransientFullViewFrame else { return }
         window.saveFrame(usingName: self.frameAutosaveKey)
     }
 
@@ -294,6 +357,8 @@ final class YouTubeVideoWindowController {
     private func performCleanup() {
         self.youtubePlayerService?.windowFullscreenPhase = .windowed
         self.fullscreenIntent.cancelReturnInlineOnExit()
+        self.fullViewSourceFrame = nil
+        self.usesTransientFullViewFrame = false
         if let window = self.window {
             NotificationCenter.default.removeObserver(
                 self,
@@ -322,6 +387,14 @@ final class YouTubeVideoWindowController {
         self.window = nil
         self.hostingView = nil
         self.isClosing = false
+    }
+
+    private static func inlineVideoScreenFrame() -> NSRect? {
+        guard let webView = YouTubeWatchWebView.shared.webView,
+              let window = webView.window,
+              !webView.bounds.isEmpty
+        else { return nil }
+        return window.convertToScreen(webView.convert(webView.bounds, to: nil))
     }
 
     private func positionAtDefaultLocation(window: NSWindow) {
@@ -385,22 +458,30 @@ struct YouTubeVideoWindowFrameAutosaveState: Equatable {
 final class YouTubeVideoWindowResizeGuard: NSObject, NSWindowDelegate {
     private let minContentSize: NSSize
     private var onDidFailToEnterFullScreen: ((NSWindow) -> Void)?
+    private var onDidFailToExitFullScreen: ((NSWindow) -> Void)?
 
     init(
         minContentSize: NSSize,
-        onDidFailToEnterFullScreen: ((NSWindow) -> Void)? = nil
+        onDidFailToEnterFullScreen: ((NSWindow) -> Void)? = nil,
+        onDidFailToExitFullScreen: ((NSWindow) -> Void)? = nil
     ) {
         self.minContentSize = minContentSize
         self.onDidFailToEnterFullScreen = onDidFailToEnterFullScreen
+        self.onDidFailToExitFullScreen = onDidFailToExitFullScreen
         super.init()
     }
 
     func invalidate() {
         self.onDidFailToEnterFullScreen = nil
+        self.onDidFailToExitFullScreen = nil
     }
 
     func windowDidFailToEnterFullScreen(_ window: NSWindow) {
         self.onDidFailToEnterFullScreen?(window)
+    }
+
+    func windowDidFailToExitFullScreen(_ window: NSWindow) {
+        self.onDidFailToExitFullScreen?(window)
     }
 
     static func normalizedContentSize(

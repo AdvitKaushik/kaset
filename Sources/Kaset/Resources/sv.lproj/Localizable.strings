@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "Equalizern bearbetar Playbacks ljudutgång.";
 "Error: %@" = "Fel: %@";
 "Exit Guest Mode" = "Avsluta gästläge";
+"Exit full view" = "Avsluta full vy";
 "Explain lyrics with AI" = "Förklara sångtext med AI";
 "Explicit" = "Explicit";
 "Explore" = "Utforska";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback fungerar utan inloggning för offentlig bläddring, sökning och uppspelning. Logga in för att komma åt personliga musiksamlingar.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback fungerar utan inloggning för offentlig YouTube-sökning, upptäckt och uppspelning. Logga in för att komma åt personliga videosamlingar.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback kunde inte rensa sparade inloggningsdata på ett säkert sätt. Försök igen innan du loggar in på nytt.";
+"Playback speed" = "Uppspelningshastighet";
 "Sign-In Temporarily Unavailable" = "Inloggning tillfälligt otillgänglig";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback kunde inte läsa sparade inloggningsdata. Försök igen för att återställa din session.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback kunde inte ta bort sparade inloggningsdata. Försök logga ut igen innan du avslutar.";
@@ -266,6 +268,7 @@
 "Lounge" = "Lounge";
 "Lyrics" = "Sångtext";
 "Media Keys" = "Mediatangenter";
+"Mini Player" = "Minispelare";
 "Minimize" = "Minimera";
 "Mix" = "Mix";
 "Mix tracks" = "Mixspår";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "Visa en avisering när ett nytt spår börjar spelas";
 "Show a soft color glow, drawn from the video, behind the player" = "Visa ett mjukt färgskimmer från videon bakom spelaren";
 "Show All" = "Visa alla";
+"Show All Controls" = "Visa alla reglage";
 "Show Controls on Video" = "Visa reglage på videon";
+"Show in Player Bar" = "Visa i spelarfältet";
 "Show Large Artwork" = "Visa stor omslagsbild";
 "Show Lyrics" = "Visa sångtext";
 "Show more comments" = "Visa fler kommentarer";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "Kommunicera med en tillhörande app";
 "Request a connection to its companion app." = "Begära en anslutning till sin tillhörande app.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Det kan läsa och dela information som visas medan du är inloggad. Aktivera det bara om du litar på det.";
+
+"Reply" = "Svara";
+"Reply to comment" = "Svara på kommentar";
+"Add a reply…" = "Lägg till ett svar…";
+"Post reply" = "Publicera svar";
+"You" = "Du";
+"App Mode" = "Appläge";
+"Choose whether to show YouTube Music, YouTube, or both" = "Välj om YouTube Music, YouTube eller båda ska visas";
+"Music & YouTube" = "Musik och YouTube";
+"Music Only" = "Endast musik";
+"YouTube Only" = "Endast YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "YouTube Music är inaktiverat i Playbacks applägesinställningar.";
+"Applying..." = "Tillämpar...";
+"Remove Suggested Tracks" = "Ta bort föreslagna spår";
+"This playlist cannot be edited." = "Den här spellistan kan inte redigeras.";
+"Selected tracks cannot be removed from this playlist." = "Valda spår kan inte tas bort från den här spellistan.";
+"Could not remove all suggested tracks from the playlist." = "Det gick inte att ta bort alla föreslagna spår från spellistan.";
+"Couldn't send feedback to YouTube." = "Det gick inte att skicka feedback till YouTube.";
+"Video settings" = "Videoinställningar";
+"Audio track" = "Ljudspår";
+"Recent searches" = "Senaste sökningar";
+"YouTube search history" = "Sökhistorik på YouTube";
+"Manage" = "Hantera";
+"Review and delete YouTube search history in your Google Account" = "Granska och radera sökhistoriken på YouTube i ditt Google-konto";
+"Remove from search history" = "Ta bort från sökhistoriken";
+"Remove “%@” from search history" = "Ta bort ”%@” från sökhistoriken";
+"Couldn't update YouTube search history." = "Det gick inte att uppdatera sökhistoriken på YouTube.";
+"Swipe to Go Back" = "Svep för att gå tillbaka";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "Svep åt höger på styrplattan för att gå tillbaka till föregående sida med gesten Svep mellan sidor i Systeminställningar";
+"Auto-Advance Shorts" = "Gå vidare till nästa Short automatiskt";
+"Move to the next Short when the current one ends." = "Gå till nästa Short när den aktuella tar slut.";
+
 "App Icon" = "Appsymbol";
 "Light" = "Ljus";
 "Dark" = "Mörk";

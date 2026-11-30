@@ -163,7 +163,18 @@ extension YouTubeWatchWebView {
                 const isReplacementElement = !hasBoundOccurrence && mediaGeneration > 0;
                 const previousMediaVideoId = mediaVideoId;
                 const sourceChanged = hasBoundOccurrence && source !== mediaSource;
-                const mediaTimeReset = hasBoundOccurrence && currentTime + 2 < lastMediaCurrentTime;
+                const activePendingSeekRecovery = window.__kasetPendingSeekAttempt != null
+                    && (
+                        (window.__kasetPendingSeekInFlightAttempt != null
+                            && window.__kasetPendingSeekInFlightAttempt === window.__kasetPendingSeekAttempt)
+                        || (window.__kasetPendingSeekMonitoringAttempt != null
+                            && window.__kasetPendingSeekMonitoringAttempt === window.__kasetPendingSeekAttempt)
+                    )
+                    && !sourceChanged
+                    && (!resolvedVideoId || !mediaVideoId || resolvedVideoId === mediaVideoId);
+                const mediaTimeReset = hasBoundOccurrence
+                    && !activePendingSeekRecovery
+                    && currentTime + 2 < lastMediaCurrentTime;
                 const identityChanged = !!resolvedVideoId
                     && !!mediaVideoId
                     && resolvedVideoId !== mediaVideoId;
@@ -260,7 +271,8 @@ extension YouTubeWatchWebView {
                 const seekAttempt = window.__kasetPendingSeekAttempt || 0;
                 window.__kasetPendingSeekAttempt = seekAttempt;
                 if (window.__kasetPendingSeekInFlightAttempt === seekAttempt) { return; }
-                window.__kasetPendingSeekInFlightAttempt = seekAttempt;
+                    window.__kasetPendingSeekInFlightAttempt = seekAttempt;
+                    window.__kasetPendingSeekMonitoringAttempt = seekAttempt;
                 try {
                     const seekMediaGeneration = video.__kasetMediaGeneration || 0;
                     const seekSource = video.currentSrc;
@@ -281,10 +293,39 @@ extension YouTubeWatchWebView {
                         ? Math.min(Math.max(target, 0), video.duration)
                         : Math.min(Math.max(target, firstSeekable), lastSeekable);
                     window.__kasetPendingSeekWaits = 0;
-                    video.currentTime = resolvedTarget;
+                    window.__kasetPendingSeekRetried = false;
+                    window.__kasetPendingSeekResolvedTarget = resolvedTarget;
+                    window.__kasetPendingSeekMediaGeneration = seekMediaGeneration;
+                    window.__kasetPendingSeekSource = seekSource;
+                    window.__kasetPendingSeekExpectedVideoId = expectedVideoId;
+                    let recoverySettled = false;
+                    let recoveryConfirmed = false;
+                    let deadlineTimer = null;
+                    function clearPendingSeekConfirmation() {
+                        if (deadlineTimer !== null && typeof clearTimeout === 'function') {
+                            clearTimeout(deadlineTimer);
+                        }
+                        deadlineTimer = null;
+                        if (window.__kasetPendingSeekConfirmHandler === handleSeekObservation) {
+                            window.__kasetPendingSeekConfirmHandler = null;
+                            if (window.__kasetPendingSeekMonitoringAttempt === seekAttempt) {
+                                window.__kasetPendingSeekMonitoringAttempt = null;
+                            }
+                        }
+                    }
+                    function stillMatchesRecoveryMedia() {
+                        return video === videoEl()
+                            && (video.__kasetBoundVideoId || '') === (expectedVideoId || '')
+                            && (video.__kasetMediaGeneration || 0) === seekMediaGeneration
+                            && video.currentSrc === seekSource
+                            && window.__kasetPendingSeekAttempt === seekAttempt;
+                    }
                     function reportSeekResult() {
+                        if (recoverySettled) return;
+                        recoverySettled = true;
+                        clearPendingSeekConfirmation();
                         if (!stillOwnsSeekOperation()) return;
-                        if (Math.abs(video.currentTime - resolvedTarget) <= 1.5) {
+                        if (!video.seeking && Math.abs(video.currentTime - resolvedTarget) <= 1.5) {
                             window.__kasetPendingSeek = null;
                             window.__kasetPendingSeekVideoId = null;
                             window.__kasetPendingSeekWaits = 0;
@@ -308,18 +349,86 @@ extension YouTubeWatchWebView {
                         window.__kasetPendingSeekInFlightAttempt = null;
                         sendUpdate(true);
                     }
-                    setTimeout(function() {
-                        if (!stillOwnsSeekOperation()) return;
-                        if (Math.abs(video.currentTime - resolvedTarget) > 1.5) {
+                    function handleSeekObservation(observedVideo) {
+                        if (recoverySettled) return;
+                        if (observedVideo && observedVideo !== video) return;
+                        if (recoveryConfirmed) {
+                            if (!stillMatchesRecoveryMedia()) {
+                                recoverySettled = true;
+                                clearPendingSeekConfirmation();
+                                return;
+                            }
+                            if (!video.seeking
+                                && video.currentTime < resolvedTarget - 1.5
+                                && !window.__kasetPendingSeekRetried) {
+                                window.__kasetPendingSeekRetried = true;
+                                try { video.currentTime = resolvedTarget; } catch (e) {}
+                                recoverySettled = true;
+                                clearPendingSeekConfirmation();
+                            }
+                            return;
+                        }
+                        if (!stillOwnsSeekOperation()) {
+                            recoverySettled = true;
+                            clearPendingSeekConfirmation();
+                            return;
+                        }
+                        if (video.seeking) return;
+                        if (Math.abs(video.currentTime - resolvedTarget) <= 1.5) {
+                            recoveryConfirmed = true;
+                            window.__kasetPendingSeek = null;
+                            window.__kasetPendingSeekVideoId = null;
+                            window.__kasetPendingSeekWaits = 0;
+                            window.__kasetPendingSeekApplied = true;
+                            window.__kasetPendingSeekResultTarget = target;
+                            window.__kasetPendingSeekResultVideoId = expectedVideoId
+                                || currentVideoId()
+                                || video.__kasetBoundVideoId
+                                || '';
+                            window.__kasetPendingSeekInFlightAttempt = null;
+                            sendUpdate(true);
+                            return;
+                        }
+                        if (!window.__kasetPendingSeekRetried) {
+                            window.__kasetPendingSeekRetried = true;
                             try { video.currentTime = resolvedTarget; } catch (e) {}
-                            setTimeout(reportSeekResult, 400);
+                        }
+                    }
+                    window.__kasetPendingSeekConfirmHandler = handleSeekObservation;
+                    video.currentTime = resolvedTarget;
+                    deadlineTimer = setTimeout(function() {
+                        if (recoverySettled) return;
+                        if (recoveryConfirmed) {
+                            if (stillMatchesRecoveryMedia()
+                                && !video.seeking
+                                && video.currentTime < resolvedTarget - 1.5
+                                && !window.__kasetPendingSeekRetried) {
+                                window.__kasetPendingSeekRetried = true;
+                                try { video.currentTime = resolvedTarget; } catch (e) {}
+                            }
+                            recoverySettled = true;
+                            clearPendingSeekConfirmation();
+                            return;
+                        }
+                        if (!stillOwnsSeekOperation()) {
+                            recoverySettled = true;
+                            clearPendingSeekConfirmation();
+                            return;
+                        }
+                        if (Math.abs(video.currentTime - resolvedTarget) > 1.5 && !window.__kasetPendingSeekRetried) {
+                            window.__kasetPendingSeekRetried = true;
+                            try { video.currentTime = resolvedTarget; } catch (e) {}
+                            deadlineTimer = setTimeout(reportSeekResult, 400);
                             return;
                         }
                         reportSeekResult();
-                    }, 400);
+                    }, 1500);
                 } catch (e) {
                     if (window.__kasetPendingSeekInFlightAttempt === seekAttempt) {
                         window.__kasetPendingSeekInFlightAttempt = null;
+                    }
+                    if (window.__kasetPendingSeekMonitoringAttempt === seekAttempt) {
+                        window.__kasetPendingSeekMonitoringAttempt = null;
                     }
                 }
             }
@@ -361,6 +470,9 @@ extension YouTubeWatchWebView {
                 if (event && (event.type === 'seeked' || event.type === 'loadedmetadata'
                     || event.type === 'canplay')) {
                     armEndedOccurrence(video);
+                    if (typeof window.__kasetPendingSeekConfirmHandler === 'function') {
+                        window.__kasetPendingSeekConfirmHandler(video);
+                    }
                 }
                 sendUpdate(true);
             }
@@ -369,6 +481,9 @@ extension YouTubeWatchWebView {
                 const video = eventVideo(event);
                 if (!video) return;
                 bindVideoIdentity(video, false);
+                if (typeof window.__kasetPendingSeekConfirmHandler === 'function') {
+                    window.__kasetPendingSeekConfirmHandler(video);
+                }
                 applyPendingSeek(video);
                 if (!video.paused && !video.ended) {
                     sendUpdate(false);
@@ -471,6 +586,31 @@ extension YouTubeWatchWebView {
             ['kaset-yt-blackout', 'kaset-yt-video-style'].forEach(function(id) {
                 const style = document.getElementById(id);
                 if (style && style.parentNode) { style.parentNode.removeChild(style); }
+            });
+        })();
+        """
+    }
+
+    static var fullscreenRedirectScript: String {
+        """
+        (function() {
+            'use strict';
+            const bridge = window.webkit.messageHandlers.youtubePlayer;
+            function redirect() {
+                const activation = window.navigator && window.navigator.userActivation;
+                if (activation && !activation.isActive) {
+                    return Promise.reject(new TypeError('Full screen requires a user gesture'));
+                }
+                bridge.postMessage({
+                    type: 'TOGGLE_FULLSCREEN',
+                    documentGeneration: window.__kasetDocumentGeneration
+                });
+                return Promise.resolve();
+            }
+            ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen'].forEach(function(name) {
+                if (typeof Element.prototype[name] === 'function') {
+                    Element.prototype[name] = redirect;
+                }
             });
         })();
         """
@@ -1032,6 +1172,94 @@ extension YouTubeWatchWebView {
         })();
         """
         self.webView?.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    func availableAudioTracks() async -> [YouTubeAudioTrack] {
+        guard let json = await self.evaluateForString(Self.availableAudioTracksScript),
+              let data = json.data(using: .utf8),
+              let entries = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]]
+        else {
+            return []
+        }
+        return entries.compactMap { entry in
+            guard let id = entry["id"] as? String, !id.isEmpty,
+                  let name = entry["name"] as? String, !name.isEmpty
+            else {
+                return nil
+            }
+            return YouTubeAudioTrack(
+                id: id,
+                displayName: name,
+                isOriginal: entry["isDefault"] as? Bool ?? false,
+                isAutoDubbed: entry["isAutoDubbed"] as? Bool ?? false
+            )
+        }
+    }
+
+    static var availableAudioTracksScript: String {
+        """
+        (function() {
+            try {
+                const player = document.getElementById('movie_player');
+                if (!player || typeof player.getAvailableAudioTracks !== 'function') { return '[]'; }
+                const tracks = player.getAvailableAudioTracks() || [];
+                const seen = new Set();
+                return JSON.stringify(tracks.map(function(track) {
+                    let info = null;
+                    try { info = track && typeof track.getLanguageInfo === 'function' ? track.getLanguageInfo() : null; } catch (e) {}
+                    const id = (info && info.id) || '';
+                    return {
+                        id: id,
+                        name: (info && info.name) || id,
+                        isDefault: !!(info && info.isDefault),
+                        isAutoDubbed: !!(info && info.isAutoDubbed)
+                    };
+                }).filter(function(track) {
+                    if (!track.id || seen.has(track.id)) { return false; }
+                    seen.add(track.id);
+                    return true;
+                }));
+            } catch (e) { return '[]'; }
+        })();
+        """
+    }
+
+    func currentAudioTrackID() async -> String? {
+        let script = """
+        (function() {
+            try {
+                const player = document.getElementById('movie_player');
+                if (!player || typeof player.getAudioTrack !== 'function') { return ''; }
+                const track = player.getAudioTrack();
+                const info = track && typeof track.getLanguageInfo === 'function' ? track.getLanguageInfo() : null;
+                return (info && info.id) || '';
+            } catch (e) { return ''; }
+        })();
+        """
+        let id = await self.evaluateForString(script)
+        return (id?.isEmpty == false) ? id : nil
+    }
+
+    func setAudioTrack(id: String) {
+        self.webView?.evaluateJavaScript(Self.setAudioTrackScript(id: id), completionHandler: nil)
+    }
+
+    static func setAudioTrackScript(id: String) -> String {
+        let idLiteral = Self.jsStringLiteral(id)
+        return """
+        (function() {
+            try {
+                const player = document.getElementById('movie_player');
+                if (!player || typeof player.getAvailableAudioTracks !== 'function'
+                    || typeof player.setAudioTrack !== 'function') { return; }
+                const requested = \(idLiteral);
+                const match = (player.getAvailableAudioTracks() || []).find(function(track) {
+                    try { return track.getLanguageInfo().id === requested; } catch (e) { return false; }
+                });
+                if (match) { player.setAudioTrack(match); }
+            } catch (e) {}
+        })();
+        """
     }
 
     func showAirPlayPicker(at screenPoint: CGPoint? = nil) {

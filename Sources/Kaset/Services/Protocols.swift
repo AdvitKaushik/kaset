@@ -100,6 +100,8 @@ protocol YTMusicClientProtocol: Sendable {
 
     func getHistory() async throws -> HomeResponse
 
+    func getHistoryFirstPageSnapshot() async throws -> HomeResponse
+
     func getHistoryContinuation() async throws -> [HomeSection]?
 
     var hasMoreHistorySections: Bool { get }
@@ -178,7 +180,7 @@ protocol YTMusicClientProtocol: Sendable {
 
     func getAddToPlaylistOptions(videoId: String) async throws -> AddToPlaylistMenu
 
-    func addSongToPlaylist(videoId: String, playlistId: String, allowDuplicate: Bool) async throws
+    func addSongToPlaylist(videoId: String, playlistId: String) async throws
 
     func removeSongFromPlaylist(videoId: String, setVideoId: String, playlistId: String) async throws
 

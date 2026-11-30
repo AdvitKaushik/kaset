@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "Der Equalizer verarbeitet die Audioausgabe von Playback.";
 "Error: %@" = "Fehler: %@";
 "Exit Guest Mode" = "Gastmodus beenden";
+"Exit full view" = "Vollansicht beenden";
 "Explain lyrics with AI" = "Songtexte mit KI erklären";
 "Explicit" = "Explizit";
 "Explore" = "Entdecken";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback funktioniert ohne Anmeldung für öffentliches Browsen, Suchen und Wiedergeben. Melde dich an, um auf persönliche Musiksammlungen zuzugreifen.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback funktioniert ohne Anmeldung für öffentliche YouTube-Suche, Entdecken und Wiedergabe. Melde dich an, um auf persönliche Videosammlungen zuzugreifen.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback konnte die gespeicherten Anmeldedaten nicht sicher löschen. Versuche es erneut, bevor du dich wieder anmeldest.";
+"Playback speed" = "Wiedergabegeschwindigkeit";
 "Sign-In Temporarily Unavailable" = "Anmeldung vorübergehend nicht verfügbar";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback konnte die gespeicherten Anmeldedaten nicht lesen. Versuche es erneut, um deine Sitzung wiederherzustellen.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback konnte die gespeicherten Anmeldedaten nicht entfernen. Versuche vor dem Beenden erneut, dich abzumelden.";
@@ -266,6 +268,7 @@
 "Lounge" = "Lounge";
 "Lyrics" = "Songtext";
 "Media Keys" = "Medientasten";
+"Mini Player" = "Miniplayer";
 "Minimize" = "Minimieren";
 "Mix" = "Mix";
 "Mix tracks" = "Mix-Titel";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "Eine Mitteilung anzeigen, wenn ein neuer Titel abgespielt wird";
 "Show a soft color glow, drawn from the video, behind the player" = "Einen weichen Farbschimmer aus dem Video hinter dem Player anzeigen";
 "Show All" = "Alle anzeigen";
+"Show All Controls" = "Alle Steuerelemente anzeigen";
 "Show Controls on Video" = "Steuerelemente auf dem Video anzeigen";
+"Show in Player Bar" = "In der Player-Leiste anzeigen";
 "Show Large Artwork" = "Großes Artwork anzeigen";
 "Show Lyrics" = "Songtext anzeigen";
 "Show more comments" = "Mehr Kommentare anzeigen";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "Mit einer Begleit-App kommunizieren";
 "Request a connection to its companion app." = "Eine Verbindung zu ihrer Begleit-App anfordern.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Sie könnte Informationen lesen und weitergeben, die angezeigt werden, während du angemeldet bist. Aktiviere sie nur, wenn du ihr vertraust.";
+
+"Reply" = "Antworten";
+"Reply to comment" = "Auf Kommentar antworten";
+"Add a reply…" = "Antwort hinzufügen…";
+"Post reply" = "Antwort posten";
+"You" = "Du";
+"App Mode" = "App-Modus";
+"Choose whether to show YouTube Music, YouTube, or both" = "Wähle aus, ob YouTube Music, YouTube oder beides angezeigt wird";
+"Music & YouTube" = "Musik & YouTube";
+"Music Only" = "Nur Musik";
+"YouTube Only" = "Nur YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "YouTube Music ist in den App-Modus-Einstellungen von Playback deaktiviert.";
+"Applying..." = "Wird angewendet...";
+"Remove Suggested Tracks" = "Vorgeschlagene Titel entfernen";
+"This playlist cannot be edited." = "Diese Playlist kann nicht bearbeitet werden.";
+"Selected tracks cannot be removed from this playlist." = "Die ausgewählten Titel können nicht aus dieser Playlist entfernt werden.";
+"Could not remove all suggested tracks from the playlist." = "Es konnten nicht alle vorgeschlagenen Titel aus der Playlist entfernt werden.";
+"Couldn't send feedback to YouTube." = "Feedback konnte nicht an YouTube gesendet werden.";
+"Video settings" = "Videoeinstellungen";
+"Audio track" = "Audiospur";
+"Recent searches" = "Letzte Suchanfragen";
+"YouTube search history" = "YouTube-Suchverlauf";
+"Manage" = "Verwalten";
+"Review and delete YouTube search history in your Google Account" = "YouTube-Suchverlauf in deinem Google-Konto ansehen und löschen";
+"Remove from search history" = "Aus dem Suchverlauf entfernen";
+"Remove “%@” from search history" = "„%@“ aus dem Suchverlauf entfernen";
+"Couldn't update YouTube search history." = "YouTube-Suchverlauf konnte nicht aktualisiert werden.";
+"Swipe to Go Back" = "Zum Zurückgehen wischen";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "Auf dem Trackpad nach rechts wischen, um zur vorherigen Seite zurückzukehren – mit der Geste „Zwischen Seiten blättern“ aus den Systemeinstellungen";
+"Auto-Advance Shorts" = "Shorts automatisch weiterschalten";
+"Move to the next Short when the current one ends." = "Zum nächsten Short wechseln, wenn der aktuelle endet.";
+
 "App Icon" = "App-Symbol";
 "Light" = "Hell";
 "Dark" = "Dunkel";

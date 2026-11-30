@@ -88,6 +88,8 @@ and suggestion submissions are never retried automatically. See
 | Like / unlike | `like/like`, `like/dislike`, `like/removelike` |
 | Subscribe | `subscription/subscribe` / `subscription/unsubscribe` |
 | Watch Later edit | `browse/edit_playlist` (playlistId `WL`) |
+| Recommendation feedback | `feedback` with the `feedbackToken` from a lockup's Not interested / Don't recommend channel menu entry |
+| Search history | Cookie-authenticated `GET /complete/search` with `tok` from `ytcfg.SBOX_SETTINGS.PSUGGEST_TOKEN` (not InnerTube) |
 
 Note: YouTube retired the Trending feed (`FEtrending` → HTTP 400); the
 Explore surface uses the destination feeds that replaced it.
@@ -148,7 +150,8 @@ The bottom Liquid Glass bar adapts to the active source. In YouTube mode
 - Player bar transport buttons seek 30 seconds back/forward within the
   current video.
 - Actions: like/dislike, Watch Later, AirPlay (video picker), closed
-  captions menu (player tracks + Off), quality menu, full view, and picture in
+  captions menu (player tracks + Off), a settings menu (audio track for
+  dubbed videos and quality), full view, and picture in
   picture (pop out / pop in; hidden in fullscreen). When chapters are available,
   their break points are drawn directly into the progress bar as Liquid
   Glass-style seams with a material fallback; hovering or dragging near a break
@@ -219,6 +222,9 @@ whenever Kaset's volume target is audible (YouTube persists its own mute
 state). A document-start blackout stylesheet keeps loads black until the
 extraction chain reveals the video.
 
+Audio tracks use the same API: `getAvailableAudioTracks()` /
+`setAudioTrack()`, matched by `getLanguageInfo().id`.
+
 ### Surface Placement
 
 The extracted surface lives in exactly one place at a time, tracked by
@@ -282,7 +288,9 @@ unchanged.
 
 The Shorts surface is a vertical snap-paging player: opening it
 autoplays the first short (9:16 surface docked in the page), trackpad
-scrolling pages between shorts, and each page autoplays as it settles.
+scrolling pages between shorts, each page autoplays as it settles, and
+the pager moves to the next short when the playing one ends (the
+`autoAdvanceShorts` setting, on by default).
 A transparent overlay forwards scroll events past the WKWebView (which
 would otherwise swallow them). Shorts are detected in feeds (reel
 endpoints, `/shorts/` URLs, portrait lockups, shorts shelves), stripped

@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "이퀄라이저가 Playback의 오디오를 처리 중입니다.";
 "Error: %@" = "오류: %@";
 "Exit Guest Mode" = "게스트 모드 종료";
+"Exit full view" = "전체 보기 종료";
 "Explain lyrics with AI" = "AI로 가사 설명";
 "Explicit" = "선정적";
 "Explore" = "둘러보기";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback은 로그인 없이 공개 탐색, 검색 및 재생을 사용할 수 있습니다. 개인 음악 모음을 보려면 로그인하세요.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback은 로그인 없이 공개 YouTube 검색, 탐색 및 재생을 사용할 수 있습니다. 개인 동영상 모음을 보려면 로그인하세요.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback이 저장된 로그인 데이터를 안전하게 지우지 못했습니다. 다시 로그인하기 전에 재시도하세요.";
+"Playback speed" = "재생 속도";
 "Sign-In Temporarily Unavailable" = "일시적으로 로그인할 수 없음";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback이 저장된 로그인 데이터를 읽지 못했습니다. 세션을 복원하려면 재시도하세요.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback이 저장된 로그인 데이터를 제거하지 못했습니다. 앱을 종료하기 전에 다시 로그아웃해 보세요.";
@@ -266,6 +268,7 @@
 "Lounge" = "라운지";
 "Lyrics" = "가사";
 "Media Keys" = "미디어 키";
+"Mini Player" = "미니 플레이어";
 "Minimize" = "최소화";
 "Mix" = "믹스";
 "Mix tracks" = "믹스 트랙";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "새 트랙이 재생되기 시작하면 알림 표시";
 "Show a soft color glow, drawn from the video, behind the player" = "비디오에서 가져온 부드러운 색상 빛을 플레이어 뒤에 표시";
 "Show All" = "모두 표시";
+"Show All Controls" = "모든 컨트롤 표시";
 "Show Controls on Video" = "비디오 위에 컨트롤 표시";
+"Show in Player Bar" = "플레이어 바에 표시";
 "Show Large Artwork" = "큰 아트워크 표시";
 "Show Lyrics" = "가사 표시";
 "Show more comments" = "댓글 더 보기";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "도우미 앱과 통신";
 "Request a connection to its companion app." = "확장 프로그램의 도우미 앱에 연결을 요청합니다.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "로그인한 동안 표시되는 정보를 읽고 공유할 수 있습니다. 신뢰할 수 있는 경우에만 켜세요.";
+
+"Reply" = "답글";
+"Reply to comment" = "댓글에 답글 달기";
+"Add a reply…" = "답글 추가…";
+"Post reply" = "답글 게시";
+"You" = "나";
+"App Mode" = "앱 모드";
+"Choose whether to show YouTube Music, YouTube, or both" = "YouTube Music, YouTube 또는 둘 다 표시할지 선택합니다";
+"Music & YouTube" = "Music 및 YouTube";
+"Music Only" = "Music만";
+"YouTube Only" = "YouTube만";
+"YouTube Music is disabled in Kaset's App Mode settings." = "Playback의 앱 모드 설정에서 YouTube Music이 비활성화되어 있습니다.";
+"Applying..." = "적용 중...";
+"Remove Suggested Tracks" = "추천 트랙 제거";
+"This playlist cannot be edited." = "이 재생목록은 편집할 수 없습니다.";
+"Selected tracks cannot be removed from this playlist." = "선택한 트랙을 이 재생목록에서 제거할 수 없습니다.";
+"Could not remove all suggested tracks from the playlist." = "재생목록에서 추천 트랙을 모두 제거할 수 없습니다.";
+"Couldn't send feedback to YouTube." = "YouTube에 피드백을 보낼 수 없습니다.";
+"Video settings" = "동영상 설정";
+"Audio track" = "오디오 트랙";
+"Recent searches" = "최근 검색";
+"YouTube search history" = "YouTube 검색 기록";
+"Manage" = "관리";
+"Review and delete YouTube search history in your Google Account" = "Google 계정에서 YouTube 검색 기록을 검토하고 삭제합니다";
+"Remove from search history" = "검색 기록에서 삭제";
+"Remove “%@” from search history" = "검색 기록에서 ‘%@’ 삭제";
+"Couldn't update YouTube search history." = "YouTube 검색 기록을 업데이트할 수 없습니다.";
+"Swipe to Go Back" = "쓸어서 뒤로 가기";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "시스템 설정의 '페이지 간 쓸어넘기기' 제스처로 트랙패드에서 오른쪽으로 쓸어 이전 페이지로 돌아갑니다";
+"Auto-Advance Shorts" = "Shorts 자동 넘기기";
+"Move to the next Short when the current one ends." = "현재 Shorts가 끝나면 다음 Shorts로 이동합니다.";
+
 "App Icon" = "앱 아이콘";
 "Light" = "라이트";
 "Dark" = "다크";

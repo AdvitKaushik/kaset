@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "De equalizer verwerkt de audio-uitvoer van Playback.";
 "Error: %@" = "Fout: %@";
 "Exit Guest Mode" = "Gastmodus verlaten";
+"Exit full view" = "Volledige weergave sluiten";
 "Explain lyrics with AI" = "Leg songteksten uit met AI";
 "Explicit" = "Expliciet";
 "Explore" = "Verkennen";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback werkt zonder inloggen voor openbaar bladeren, zoeken en afspelen. Log in voor toegang tot persoonlijke muziekcollecties.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback werkt zonder inloggen voor openbare YouTube-zoekopdrachten, ontdekking en weergave. Log in voor toegang tot persoonlijke videocollecties.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback kon de opgeslagen aanmeldgegevens niet veilig wissen. Probeer het opnieuw voordat je je weer aanmeldt.";
+"Playback speed" = "Afspeelsnelheid";
 "Sign-In Temporarily Unavailable" = "Aanmelden tijdelijk niet beschikbaar";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback kon de opgeslagen aanmeldgegevens niet lezen. Probeer het opnieuw om je sessie te herstellen.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback kon de opgeslagen aanmeldgegevens niet verwijderen. Probeer opnieuw af te melden voordat je stopt.";
@@ -266,6 +268,7 @@
 "Lounge" = "Lounge";
 "Lyrics" = "Songteksten";
 "Media Keys" = "Mediatoetsen";
+"Mini Player" = "Minispeler";
 "Minimize" = "Minimaliseer";
 "Mix" = "Mix";
 "Mix tracks" = "Mixtracks";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "Toon een melding wanneer een nieuw nummer begint met afspelen";
 "Show a soft color glow, drawn from the video, behind the player" = "Een zachte kleurglans uit de video achter de speler tonen";
 "Show All" = "Toon alles";
+"Show All Controls" = "Alle bedieningselementen tonen";
 "Show Controls on Video" = "Bediening op video tonen";
+"Show in Player Bar" = "Tonen in spelerbalk";
 "Show Large Artwork" = "Grote illustratie tonen";
 "Show Lyrics" = "Toon songteksten";
 "Show more comments" = "Meer reacties tonen";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "Communiceren met een bijbehorende app";
 "Request a connection to its companion app." = "Een verbinding aanvragen met de bijbehorende app.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "De extensie zou informatie kunnen lezen en delen die wordt getoond terwijl je bent ingelogd. Schakel deze alleen in als je de extensie vertrouwt.";
+
+"Reply" = "Beantwoorden";
+"Reply to comment" = "Reactie beantwoorden";
+"Add a reply…" = "Antwoord toevoegen…";
+"Post reply" = "Antwoord plaatsen";
+"You" = "Jij";
+"App Mode" = "App-modus";
+"Choose whether to show YouTube Music, YouTube, or both" = "Kies of je YouTube Music, YouTube of beide wilt tonen";
+"Music & YouTube" = "Muziek en YouTube";
+"Music Only" = "Alleen muziek";
+"YouTube Only" = "Alleen YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "YouTube Music is uitgeschakeld in de App-modus-instellingen van Playback.";
+"Applying..." = "Toepassen...";
+"Remove Suggested Tracks" = "Voorgestelde nummers verwijderen";
+"This playlist cannot be edited." = "Deze afspeellijst kan niet worden bewerkt.";
+"Selected tracks cannot be removed from this playlist." = "Geselecteerde nummers kunnen niet uit deze afspeellijst worden verwijderd.";
+"Could not remove all suggested tracks from the playlist." = "Kon niet alle voorgestelde nummers uit de afspeellijst verwijderen.";
+"Couldn't send feedback to YouTube." = "Kan feedback niet naar YouTube sturen.";
+"Video settings" = "Video-instellingen";
+"Audio track" = "Audiotrack";
+"Recent searches" = "Recente zoekopdrachten";
+"YouTube search history" = "YouTube-zoekgeschiedenis";
+"Manage" = "Beheren";
+"Review and delete YouTube search history in your Google Account" = "Bekijk en verwijder je YouTube-zoekgeschiedenis in je Google-account";
+"Remove from search history" = "Verwijderen uit zoekgeschiedenis";
+"Remove “%@” from search history" = "‘%@’ verwijderen uit zoekgeschiedenis";
+"Couldn't update YouTube search history." = "Kan YouTube-zoekgeschiedenis niet bijwerken.";
+"Swipe to Go Back" = "Veeg om terug te gaan";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "Veeg naar rechts op het trackpad om terug te gaan naar de vorige pagina, met het gebaar 'Veeg tussen pagina's' uit Systeeminstellingen";
+"Auto-Advance Shorts" = "Shorts automatisch doorspelen";
+"Move to the next Short when the current one ends." = "Ga naar de volgende Short wanneer de huidige afloopt.";
+
 "App Icon" = "App-symbool";
 "Light" = "Licht";
 "Dark" = "Donker";

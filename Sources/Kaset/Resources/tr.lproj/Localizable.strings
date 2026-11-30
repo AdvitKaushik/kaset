@@ -153,6 +153,7 @@
 "Equalizer is processing Kaset's audio output." = "Ekolayzır Playback'in ses çıkışını işliyor.";
 "Error: %@" = "Hata: %@";
 "Exit Guest Mode" = "Misafir modundan çık";
+"Exit full view" = "Tam görünümden çık";
 "Explain lyrics with AI" = "Şarkı sözlerini yapay zekayla açıkla";
 "Explicit" = "Açık içerik";
 "Explore" = "Keşfet";
@@ -214,6 +215,7 @@
 "Kaset works without login for public browsing, search, and playback. Sign in to access personal music collections." = "Playback, herkese açık gezinme, arama ve oynatma için giriş yapmadan çalışır. Kişisel müzik koleksiyonlarına erişmek için giriş yapın.";
 "Kaset works without login for public YouTube search, discovery, and playback. Sign in to access personal video collections." = "Playback, herkese açık YouTube araması, keşif ve oynatma için giriş yapmadan çalışır. Kişisel video koleksiyonlarına erişmek için giriş yapın.";
 "Kaset could not safely clear saved sign-in data. Retry before signing in again." = "Playback kayıtlı oturum açma verilerini güvenli bir şekilde temizleyemedi. Yeniden oturum açmadan önce tekrar deneyin.";
+"Playback speed" = "Oynatma hızı";
 "Sign-In Temporarily Unavailable" = "Oturum Açma Geçici Olarak Kullanılamıyor";
 "Kaset could not read saved sign-in data. Retry to restore your session." = "Playback kayıtlı oturum açma verilerini okuyamadı. Oturumunuzu geri yüklemek için tekrar deneyin.";
 "Kaset could not remove saved sign-in data. Try signing out again before quitting." = "Playback kayıtlı oturum açma verilerini kaldıramadı. Uygulamadan çıkmadan önce yeniden çıkış yapmayı deneyin.";
@@ -266,6 +268,7 @@
 "Lounge" = "Lounge";
 "Lyrics" = "Şarkı Sözleri";
 "Media Keys" = "Medya Tuşları";
+"Mini Player" = "Mini oynatıcı";
 "Minimize" = "Küçült";
 "Mix" = "Mix";
 "Mix tracks" = "Miks parçaları";
@@ -431,7 +434,9 @@
 "Show a notification when a new track starts playing" = "Yeni bir parça çalmaya başladığında bildirim göster";
 "Show a soft color glow, drawn from the video, behind the player" = "Oynatıcının arkasında videodan alınan yumuşak bir renk parıltısı göster";
 "Show All" = "Tümünü Göster";
+"Show All Controls" = "Tüm Denetimleri Göster";
 "Show Controls on Video" = "Kontrolleri Videonun Üzerinde Göster";
+"Show in Player Bar" = "Oynatıcı Çubuğunda Göster";
 "Show Large Artwork" = "Büyük kapak görselini göster";
 "Show Lyrics" = "Şarkı Sözlerini Göster";
 "Show more comments" = "Daha fazla yorum göster";
@@ -683,6 +688,38 @@
 "Talk to a companion app" = "Yardımcı bir uygulamayla iletişim kurma";
 "Request a connection to its companion app." = "Kendi yardımcı uygulamasına bağlantı isteğinde bulunabilir.";
 "It could read and share information shown while you’re signed in. Only turn it on if you trust it." = "Oturum açıkken gösterilen bilgileri okuyabilir ve paylaşabilir. Yalnızca güveniyorsanız etkinleştirin.";
+
+"Reply" = "Yanıtla";
+"Reply to comment" = "Yoruma yanıt ver";
+"Add a reply…" = "Yanıt ekle…";
+"Post reply" = "Yanıtı gönder";
+"You" = "Siz";
+"App Mode" = "Uygulama Modu";
+"Choose whether to show YouTube Music, YouTube, or both" = "YouTube Music, YouTube veya her ikisinin gösterilmesini seçin";
+"Music & YouTube" = "Müzik ve YouTube";
+"Music Only" = "Yalnızca Müzik";
+"YouTube Only" = "Yalnızca YouTube";
+"YouTube Music is disabled in Kaset's App Mode settings." = "YouTube Music, Playback'in Uygulama Modu ayarlarında devre dışı bırakıldı.";
+"Applying..." = "Uygulanıyor...";
+"Remove Suggested Tracks" = "Önerilen Parçaları Kaldır";
+"This playlist cannot be edited." = "Bu çalma listesi düzenlenemez.";
+"Selected tracks cannot be removed from this playlist." = "Seçilen parçalar bu çalma listesinden kaldırılamaz.";
+"Could not remove all suggested tracks from the playlist." = "Önerilen parçaların tümü çalma listesinden kaldırılamadı.";
+"Couldn't send feedback to YouTube." = "Geri bildirim YouTube'a gönderilemedi.";
+"Video settings" = "Video ayarları";
+"Audio track" = "Ses parçası";
+"Recent searches" = "Son aramalar";
+"YouTube search history" = "YouTube arama geçmişi";
+"Manage" = "Yönet";
+"Review and delete YouTube search history in your Google Account" = "YouTube arama geçmişini Google Hesabınızda inceleyin ve silin";
+"Remove from search history" = "Arama geçmişinden kaldır";
+"Remove “%@” from search history" = "“%@” öğesini arama geçmişinden kaldır";
+"Couldn't update YouTube search history." = "YouTube arama geçmişi güncellenemedi.";
+"Swipe to Go Back" = "Geri Gitmek için Kaydır";
+"Swipe right on the trackpad to return to the previous page, using the Swipe between pages gesture from System Settings" = "Sistem Ayarları'ndaki Sayfalar arasında kaydır hareketiyle izleme dörtgeninde sağa kaydırarak önceki sayfaya dönün";
+"Auto-Advance Shorts" = "Shorts'ları Otomatik İlerlet";
+"Move to the next Short when the current one ends." = "Geçerli Short bittiğinde sonrakine geç.";
+
 "App Icon" = "Uygulama Simgesi";
 "Light" = "Açık";
 "Dark" = "Koyu";

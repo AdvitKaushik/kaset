@@ -45,6 +45,7 @@ final class YTMusicClient: YTMusicClientProtocol {
 
     private var continuationTokens: [PaginatedContentType: String] = [:]
     private var paginationEpochs: [PaginatedContentType: UInt64] = [:]
+    private var historyFirstPageRequestGeneration: UInt64 = 0
     private var continuationGeneration = 0
     private var personalizedRecommendationsContinuationToken: String?
 
@@ -254,7 +255,39 @@ final class YTMusicClient: YTMusicClientProtocol {
     }
 
     func getHistory() async throws -> HomeResponse {
-        try await self.fetchPaginatedContent(type: .history, ttl: nil)
+        self.logger.info("Fetching history page")
+
+        self.historyFirstPageRequestGeneration &+= 1
+        let requestGeneration = self.historyFirstPageRequestGeneration
+        let generation = self.continuationGeneration
+        let body: [String: Any] = [
+            "browseId": PaginatedContentType.history.rawValue,
+        ]
+
+        let data = try await self.request("browse", body: body, ttl: nil, bypassCache: false)
+        try Task.checkCancellation()
+        let response = HomeResponseParser.parse(data)
+
+        let token = HomeResponseParser.extractContinuationToken(from: data)
+        let isCurrentRequest = generation == self.continuationGeneration
+            && requestGeneration == self.historyFirstPageRequestGeneration
+        if isCurrentRequest {
+            self.paginationEpochs[.history] = (self.paginationEpochs[.history] ?? 0) &+ 1
+            self.continuationTokens[.history] = token
+        }
+
+        let hasMore = isCurrentRequest && token != nil
+        self.logger.info("History page loaded: \(response.sections.count) initial sections, hasMore: \(hasMore)")
+        return response
+    }
+
+    func getHistoryFirstPageSnapshot() async throws -> HomeResponse {
+        self.logger.info("Fetching history first-page snapshot")
+        let body: [String: Any] = [
+            "browseId": PaginatedContentType.history.rawValue,
+        ]
+        let data = try await self.request("browse", body: body, ttl: nil, bypassCache: true)
+        return HomeResponseParser.parse(data)
     }
 
     func getHistoryContinuation() async throws -> [HomeSection]? {
@@ -265,11 +298,16 @@ final class YTMusicClient: YTMusicClientProtocol {
 
         self.logger.info("Fetching history continuation")
         let generation = self.continuationGeneration
+        let paginationEpoch = self.paginationEpochs[.history] ?? 0
 
         do {
             let continuationData = try await self.requestContinuation(continuation, authPolicy: .required)
+            try Task.checkCancellation()
             let additionalSections = HomeResponseParser.parseContinuation(continuationData)
-            guard generation == self.continuationGeneration else {
+            try Task.checkCancellation()
+            guard generation == self.continuationGeneration,
+                  (self.paginationEpochs[.history] ?? 0) == paginationEpoch
+            else {
                 self.logger.info("Discarding stale history continuation after session reset")
                 return nil
             }
@@ -278,9 +316,11 @@ final class YTMusicClient: YTMusicClientProtocol {
 
             self.logger.info("History continuation loaded: \(additionalSections.count) sections, hasMore: \(hasMore)")
             return additionalSections
+        } catch is CancellationError {
+            self.logger.debug("History continuation request cancelled")
+            throw CancellationError()
         } catch {
             self.logger.warning("Failed to fetch history continuation: \(error.localizedDescription)")
-            self.continuationTokens[.history] = nil
             throw error
         }
     }
@@ -1397,7 +1437,7 @@ final class YTMusicClient: YTMusicClientProtocol {
         return playlistId
     }
 
-    func addSongToPlaylist(videoId: String, playlistId: String, allowDuplicate _: Bool = false) async throws {
+    func addSongToPlaylist(videoId: String, playlistId: String) async throws {
         self.logger.info("Adding song \(videoId) to playlist \(playlistId)")
 
         let cleanPlaylistId = playlistId.hasPrefix("VL") ? String(playlistId.dropFirst(2)) : playlistId
@@ -1750,15 +1790,21 @@ final class YTMusicClient: YTMusicClientProtocol {
 
         let cacheScope = self.cacheScope(authenticated: requestAuth.authenticated)
         let cacheKey = APICache.stableCacheKey(endpoint: endpoint, body: fullBody, brandId: cacheScope)
-        self.logger.debug("Request \(endpoint): cacheKey=\(cacheKey)")
+        if let cacheKey {
+            self.logger.debug("Request \(endpoint): cacheKey=\(cacheKey)")
+        } else {
+            self.logger.debug("Request \(endpoint): skipping cache due to unstable cache key")
+        }
 
-        if ttl != nil, !bypassCache, let cached = self.cache.get(key: cacheKey) {
+        if ttl != nil, !bypassCache, let cacheKey, let cached = self.cache.get(key: cacheKey) {
             self.logger.debug("Cache hit for \(endpoint)")
             return cached
         }
 
-        let cacheWrite = cacheWriteTicket.flatMap {
-            self.cache.beginWrite(for: cacheKey, ticket: $0)
+        let cacheWrite: APICache.WriteReservation? = if let cacheKey, let cacheWriteTicket {
+            self.cache.beginWrite(for: cacheKey, ticket: cacheWriteTicket)
+        } else {
+            nil
         }
 
         let json = try await RetryPolicy.default.execute { [self] in
@@ -1769,7 +1815,7 @@ final class YTMusicClient: YTMusicClientProtocol {
             )
         }
 
-        if let ttl, let cacheWrite {
+        if let ttl, let cacheKey, let cacheWrite {
             self.cache.setIfCurrent(
                 key: cacheKey,
                 data: json,

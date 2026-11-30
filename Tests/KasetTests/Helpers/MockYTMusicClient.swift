@@ -102,6 +102,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
     var playlistContinuationDelay: Duration?
     var shouldWaitForRemoveSongFromPlaylistResponse = false
     var removeSongFromPlaylistError: Error?
+    var removeSongFromPlaylistHandler: ((String, String, String) async throws -> Void)?
     var mixQueueDelay: Duration?
     var mixQueueGate: AsyncGate?
     var mixQueueContinuationGate: AsyncGate?
@@ -289,7 +290,6 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
     struct AddSongToPlaylistCall: Equatable {
         let videoId: String
         let playlistId: String
-        let allowDuplicate: Bool
     }
 
     struct RemoveSongFromPlaylistCall: Equatable {
@@ -484,6 +484,23 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         return self.historyResponse
     }
 
+    func getHistoryFirstPageSnapshot() async throws -> HomeResponse {
+        self.getHistoryCallCount += 1
+        if self.shouldWaitForGetHistoryResponse {
+            await withCheckedContinuation { continuation in
+                self.getHistoryResponseContinuations.append(continuation)
+            }
+        }
+        if let getHistoryDelay {
+            try? await Task.sleep(for: getHistoryDelay)
+        }
+        try Task.checkCancellation()
+        if let error = shouldThrowError {
+            throw error
+        }
+        return self.historyResponse
+    }
+
     func getHistoryContinuation() async throws -> [HomeSection]? {
         self.getHistoryContinuationCallCount += 1
         if let error = shouldThrowError {
@@ -573,7 +590,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.songsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            songs: response.songs,
+            items: response.songs.map(SearchResultItem.song),
             continuationToken: response.continuationToken
         )
     }
@@ -588,7 +605,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.videosSearchResponse ?? self.searchResponse
         return SearchResponse(
-            videos: response.videos,
+            items: response.videos.map(SearchResultItem.video),
             continuationToken: response.continuationToken
         )
     }
@@ -602,9 +619,16 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
             throw error
         }
         let response = self.albumsSearchResponse ?? self.searchResponse
+        let items = response.allItems.filter {
+            switch $0 {
+            case .album, .audiobook:
+                true
+            default:
+                false
+            }
+        }
         return SearchResponse(
-            albums: response.albums,
-            audiobooks: response.audiobooks,
+            items: items,
             continuationToken: response.continuationToken
         )
     }
@@ -619,7 +643,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.artistsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            artists: response.artists,
+            items: response.artists.map(SearchResultItem.artist),
             continuationToken: response.continuationToken
         )
     }
@@ -634,7 +658,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.profilesSearchResponse ?? self.searchResponse
         return SearchResponse(
-            profiles: response.profiles,
+            items: response.profiles.map(SearchResultItem.profile),
             continuationToken: response.continuationToken
         )
     }
@@ -649,7 +673,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.playlistsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            playlists: response.playlists,
+            items: response.playlists.map(SearchResultItem.playlist),
             continuationToken: response.continuationToken
         )
     }
@@ -664,7 +688,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.featuredPlaylistsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            playlists: response.playlists,
+            items: response.playlists.map(SearchResultItem.playlist),
             continuationToken: response.continuationToken
         )
     }
@@ -679,7 +703,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.communityPlaylistsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            playlists: response.playlists,
+            items: response.playlists.map(SearchResultItem.playlist),
             continuationToken: response.continuationToken
         )
     }
@@ -694,7 +718,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.podcastsSearchResponse ?? self.searchResponse
         return SearchResponse(
-            podcastShows: response.podcastShows,
+            items: response.podcastShows.map(SearchResultItem.podcastShow),
             continuationToken: response.continuationToken
         )
     }
@@ -709,7 +733,7 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         }
         let response = self.episodesSearchResponse ?? self.searchResponse
         return SearchResponse(
-            podcastEpisodes: response.podcastEpisodes,
+            items: response.podcastEpisodes.map(SearchResultItem.podcastEpisode),
             continuationToken: response.continuationToken
         )
     }
@@ -1037,8 +1061,8 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
         return "PLCREATED"
     }
 
-    func addSongToPlaylist(videoId: String, playlistId: String, allowDuplicate: Bool) async throws {
-        self.addSongToPlaylistCalls.append(AddSongToPlaylistCall(videoId: videoId, playlistId: playlistId, allowDuplicate: allowDuplicate))
+    func addSongToPlaylist(videoId: String, playlistId: String) async throws {
+        self.addSongToPlaylistCalls.append(AddSongToPlaylistCall(videoId: videoId, playlistId: playlistId))
         if let error = shouldThrowError {
             throw error
         }
@@ -1073,6 +1097,9 @@ final class MockYTMusicClient: YTMusicClientProtocol { // swiftlint:disable:this
             await withCheckedContinuation { continuation in
                 self.removeSongFromPlaylistResponseContinuations.append(continuation)
             }
+        }
+        if let removeSongFromPlaylistHandler {
+            try await removeSongFromPlaylistHandler(videoId, setVideoId, playlistId)
         }
         if let removeSongFromPlaylistError {
             throw removeSongFromPlaylistError

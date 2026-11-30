@@ -8,6 +8,11 @@ struct YouTubePlaybackOccurrence: Hashable {
     let mediaGeneration: UInt64
 }
 
+struct YouTubeVideoEnd: Equatable {
+    let videoId: String
+    let sequence: Int
+}
+
 @MainActor
 protocol YouTubeWatchPlaybackControlling: AnyObject {
     func prepare(webKitManager: WebKitManager, playerService: YouTubePlayerService, usesCookieFreeDataStore: Bool)
@@ -23,6 +28,7 @@ protocol YouTubeWatchPlaybackControlling: AnyObject {
     func cancelPendingRecoverySeek()
     func markCurrentPlaybackOccurrenceEnded()
     func setVolume(_ volume: Double)
+    func setPlaybackRate(_ rate: Double)
     func showAirPlayPicker(at screenPoint: CGPoint?)
     func availableCaptionTracks() async -> [YouTubeCaptionTrack]
     func currentCaptionLanguageCode() async -> String?
@@ -30,6 +36,9 @@ protocol YouTubeWatchPlaybackControlling: AnyObject {
     func availableQualityLevels() async -> [String]
     func currentQualityLevel() async -> String?
     func setQualityLevel(_ level: String)
+    func availableAudioTracks() async -> [YouTubeAudioTrack]
+    func currentAudioTrackID() async -> String?
+    func setAudioTrack(id: String)
     func storyboardSpec(expectedVideoId: String?) async -> String?
     func tearDown()
 }
@@ -52,6 +61,8 @@ final class YouTubePlayerService {
     private(set) var watchActivityGeneration = 0
 
     private(set) var watchConclusionGeneration = 0
+
+    private(set) var lastVideoEnd: YouTubeVideoEnd?
 
     private var currentWatchConcluded = false
 
@@ -127,6 +138,13 @@ final class YouTubePlayerService {
         }
     }
 
+    var playbackRate: Double = 1.0 {
+        didSet {
+            guard oldValue != self.playbackRate else { return }
+            self.playbackController.setPlaybackRate(self.playbackRate)
+        }
+    }
+
     enum SurfaceLocation: Equatable {
         case none
         case inline
@@ -167,6 +185,10 @@ final class YouTubePlayerService {
 
     private(set) var userPinnedQuality: String?
 
+    private(set) var audioTracks: [YouTubeAudioTrack] = []
+
+    private(set) var activeAudioTrackID: String?
+
     private(set) var storyboardSpec: String?
 
     private var storyboardFetchVideoId: String?
@@ -174,6 +196,12 @@ final class YouTubePlayerService {
     private var storyboardFetchInFlightVideoId: String?
 
     private var playbackOptionsVideoId: String?
+
+    private var audioOptionsVideoId: String?
+
+    private var audioSelectionRevision = 0
+
+    private var audioReadSession = 0
 
     @ObservationIgnored var youtubeClient: (any YouTubeClientProtocol)?
 
@@ -277,6 +305,7 @@ final class YouTubePlayerService {
             playerService: self,
             usesCookieFreeDataStore: self.usesCookieFreePlaybackDataStore
         )
+        self.invalidateAudioTrackRead()
         self.playbackController.reloadVideo(
             videoId: currentVideo.videoId,
             resumeAt: resumeAt
@@ -381,6 +410,7 @@ final class YouTubePlayerService {
             return
         }
 
+        self.invalidateAudioTrackRead()
         self.playbackController.reloadVideo(videoId: currentVideo.videoId, resumeAt: resumeAt)
         self.isPlaying = false
         self.isIdentityReloadInFlight = true
@@ -481,6 +511,7 @@ final class YouTubePlayerService {
             playerService: self,
             usesCookieFreeDataStore: self.usesCookieFreePlaybackDataStore
         )
+        self.invalidateAudioTrackRead()
         self.playbackController.reloadVideo(videoId: currentVideo.videoId, resumeAt: resumeAt)
         self.desiredPlaybackIntent = .playing
         self.isExplicitPauseIntentActive = false
@@ -708,11 +739,15 @@ final class YouTubePlayerService {
         self.qualityLevels = []
         self.currentQuality = nil
         self.userPinnedQuality = nil
+        self.audioTracks = []
+        self.activeAudioTrackID = nil
         self.currentMediaIsLive = false
         self.storyboardSpec = nil
         self.storyboardFetchVideoId = nil
         self.storyboardFetchInFlightVideoId = nil
         self.playbackOptionsVideoId = nil
+        self.audioOptionsVideoId = nil
+        self.audioReadSession &+= 1
         self.pendingPausedIdentityReloadVideoId = nil
         self.pendingPausedIdentityReloadResumeAt = nil
         self.userUpdatedPendingPausedIdentityReloadSeek = false
@@ -812,19 +847,6 @@ final class YouTubePlayerService {
             }
             try? await Task.sleep(for: .milliseconds(1500))
         }
-    }
-
-    func selectCaptionTrack(languageCode: String?) {
-        self.activeCaptionLanguageCode = languageCode
-        self.playbackController.setCaptionTrack(languageCode: languageCode)
-        HapticService.toggle()
-    }
-
-    func selectQuality(_ level: String) {
-        self.currentQuality = level
-        self.userPinnedQuality = level == "auto" ? nil : level
-        self.playbackController.setQualityLevel(level)
-        HapticService.toggle()
     }
 
     func showAirPlayPicker(at screenPoint: CGPoint? = nil) {
@@ -1156,6 +1178,17 @@ extension YouTubePlayerService {
             }
         }
 
+        if effectiveIsPlaying,
+           !update.isAd,
+           let videoId = self.currentVideo?.videoId,
+           self.audioOptionsVideoId != videoId
+        {
+            self.audioOptionsVideoId = videoId
+            Task {
+                await self.refreshAudioTrackOptions()
+            }
+        }
+
         if update.isPlaying,
            !update.isAd,
            self.currentVideo != nil,
@@ -1359,6 +1392,12 @@ extension YouTubePlayerService {
         self.finishPlaybackLoading()
         if self.signalWatchConclusion() {
             self.watchActivityGeneration += 1
+            if !isNativeTerminal, let endedVideoId = videoId ?? self.currentVideo?.videoId {
+                self.lastVideoEnd = YouTubeVideoEnd(
+                    videoId: endedVideoId,
+                    sequence: (self.lastVideoEnd?.sequence ?? 0) + 1
+                )
+            }
             self.onVideoEnded?(videoId)
         }
         return true
@@ -1462,5 +1501,55 @@ extension YouTubePlayerService {
             return occurrence.documentGeneration > other.documentGeneration
         }
         return occurrence.mediaGeneration > other.mediaGeneration
+    }
+}
+
+extension YouTubePlayerService {
+    func refreshAudioTrackOptions() async {
+        let session = self.audioReadSession
+        for attempt in 0 ..< 3 {
+            let selectionRevision = self.audioSelectionRevision
+            let audioTracks = await self.playbackController.availableAudioTracks()
+            let activeAudioTrackID = await self.playbackController.currentAudioTrackID()
+            guard session == self.audioReadSession else { return }
+
+            self.audioTracks = audioTracks
+            if selectionRevision == self.audioSelectionRevision {
+                self.activeAudioTrackID = activeAudioTrackID
+            }
+
+            if (!audioTracks.isEmpty && activeAudioTrackID != nil) || attempt == 2 {
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(1500))
+        }
+    }
+
+    private func invalidateAudioTrackRead() {
+        self.audioTracks = []
+        self.activeAudioTrackID = nil
+        self.audioOptionsVideoId = nil
+        self.audioReadSession &+= 1
+    }
+
+    func selectCaptionTrack(languageCode: String?) {
+        self.activeCaptionLanguageCode = languageCode
+        self.playbackController.setCaptionTrack(languageCode: languageCode)
+        HapticService.toggle()
+    }
+
+    func selectQuality(_ level: String) {
+        self.currentQuality = level
+        self.userPinnedQuality = level == "auto" ? nil : level
+        self.playbackController.setQualityLevel(level)
+        HapticService.toggle()
+    }
+
+    func selectAudioTrack(id: String) {
+        guard !self.isShowingAd, self.audioTracks.contains(where: { $0.id == id }) else { return }
+        self.audioSelectionRevision &+= 1
+        self.activeAudioTrackID = id
+        self.playbackController.setAudioTrack(id: id)
+        HapticService.toggle()
     }
 }
