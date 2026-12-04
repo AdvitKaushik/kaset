@@ -9,16 +9,38 @@ struct StoryboardSheetTests {
         "|48#27#100#10#10#0#default#PLACEHOLDERSIGH" +
         "|80#45#100#10#10#5000#M$M#PLACEHOLDERSIGH2"
 
-    @Test("Parses a valid spec into an https ytimg sheet URL")
+    @Test("Prefers the first timed level and resolves its sheet URLs")
     func parsesValidSpec() throws {
         let sheet = try #require(StoryboardSheet(spec: Self.validSpec))
         #expect(sheet.sheetURLs.count == 1)
+        #expect(sheet.timing == .interval(5))
+        #expect(sheet.frameCount == 100)
         let url = try #require(sheet.sheetURLs.first)
         #expect(url.scheme == "https")
         #expect(url.host == "i.ytimg.com")
-        #expect(url.absoluteString.contains("storyboard3_L0/default.jpg"))
-        #expect(url.absoluteString.contains("sigh=PLACEHOLDERSIGH"))
+        #expect(url.absoluteString.contains("storyboard3_L1/M0.jpg"))
+        #expect(url.absoluteString.hasSuffix("sigh=PLACEHOLDERSIGH2"))
         #expect(!url.absoluteString.contains("$"))
+    }
+
+    @Test("Falls back to the evenly spaced first level when no timed level fits")
+    func fallsBackToFirstLevel() throws {
+        let spec = "https://i.ytimg.com/sb/V/storyboard3_L$L/$N.jpg?sqp=T" +
+            "|48#27#100#10#10#0#default#SIGH0" +
+            "|80#45#1000#10#10#5000#M$M#SIGH1"
+        let sheet = try #require(StoryboardSheet(spec: spec))
+        #expect(sheet.timing == .evenlySpaced)
+        #expect(sheet.sheetURLs.first?.absoluteString.contains("storyboard3_L0/default.jpg") == true)
+    }
+
+    @Test("Sheet numbers are filled in before the signature is appended")
+    func signatureKeepsDollarSequences() throws {
+        let spec = "https://i.ytimg.com/sb/V/storyboard3_L$L/$N.jpg?sqp=T" +
+            "|48#27#100#10#10#0#default#S0" +
+            "|80#45#150#10#10#5000#M$M#rs$MKEEP"
+        let sheet = try #require(StoryboardSheet(spec: spec))
+        #expect(sheet.sheetURLs.map(\.absoluteString).allSatisfy { $0.hasSuffix("sigh=rs$MKEEP") })
+        #expect(sheet.sheetURLs.last?.absoluteString.contains("/M1.jpg") == true)
     }
 
     @Test("sheetCount rounds up when frameCount is not a grid multiple")
@@ -180,14 +202,70 @@ struct AmbientBackdropStyleTests {
         ) == .glow)
     }
 
-    @Test("Live glow picks the storyboard frame for the playback position")
-    func liveGlowFrameIndexFollowsPlayback() {
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0, frameCount: 100) == 0)
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0.5, frameCount: 100) == 50)
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: 1, frameCount: 100) == 99)
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: nil, frameCount: 100) == 0)
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: 1.4, frameCount: 3) == 2)
-        #expect(AmbientVideoBackdrop.frameIndex(fraction: 0.5, frameCount: 0) == nil)
+    private static func index(
+        _ time: Double,
+        duration: Double = 600,
+        count: Int,
+        timing: AmbientVideoBackdrop.FrameTiming
+    ) -> Int? {
+        AmbientVideoBackdrop.frameIndex(
+            position: AmbientVideoBackdrop.LivePosition(time: time, duration: duration),
+            frameCount: count,
+            timing: timing
+        )
+    }
+
+    @Test("Evenly spaced storyboards span the whole video, first frame to last")
+    func evenlySpacedFramesIncludeBothEnds() {
+        #expect(Self.index(0, count: 100, timing: .evenlySpaced) == 0)
+        #expect(Self.index(6, count: 100, timing: .evenlySpaced) == 0)
+        #expect(Self.index(6.07, count: 100, timing: .evenlySpaced) == 1)
+        #expect(Self.index(300, count: 100, timing: .evenlySpaced) == 49)
+        #expect(Self.index(599, count: 100, timing: .evenlySpaced) == 98)
+        #expect(Self.index(600, count: 100, timing: .evenlySpaced) == 99)
+        #expect(Self.index(700, count: 100, timing: .evenlySpaced) == 99)
+    }
+
+    @Test("The glow never shows a storyboard frame from later in the video")
+    func liveGlowNeverRunsAhead() throws {
+        let duration = 1800.0
+        let count = 100
+        let frameTime = { (index: Int) in Double(index) * duration / Double(count - 1) }
+        for step in 0 ... 3600 {
+            let time = Double(step) * 0.5
+            let index = try #require(Self.index(time, duration: duration, count: count, timing: .evenlySpaced))
+            #expect(frameTime(index) <= time + 0.001)
+            if index + 1 < count {
+                #expect(frameTime(index + 1) > time)
+            }
+        }
+    }
+
+    @Test("Timed storyboards pick the frame captured at or before the current time")
+    func intervalFramesFollowTime() {
+        #expect(Self.index(4.99, count: 121, timing: .interval(5)) == 0)
+        #expect(Self.index(5, count: 121, timing: .interval(5)) == 1)
+        #expect(Self.index(300, count: 121, timing: .interval(5)) == 60)
+        #expect(Self.index(600, count: 121, timing: .interval(5)) == 120)
+        #expect(Self.index(900, count: 121, timing: .interval(5)) == 120)
+    }
+
+    @Test("Auto thumbnails only appear once the video reaches them")
+    func autoFramesWaitForTheirTime() {
+        let timing = AmbientVideoBackdrop.FrameTiming.fractions(AmbientVideoBackdrop.autoFrameFractions)
+        #expect(Self.index(100, count: 3, timing: timing) == nil)
+        #expect(Self.index(150, count: 3, timing: timing) == 0)
+        #expect(Self.index(300, count: 3, timing: timing) == 1)
+        #expect(Self.index(600, count: 3, timing: timing) == 2)
+    }
+
+    @Test("Missing positions and empty frame lists are handled")
+    func frameIndexEdgeCases() {
+        #expect(AmbientVideoBackdrop.frameIndex(position: nil, frameCount: 100, timing: .evenlySpaced) == 0)
+        #expect(AmbientVideoBackdrop.frameIndex(position: nil, frameCount: 3, timing: .fractions([0.25, 0.5, 0.75])) == nil)
+        #expect(Self.index(10, count: 0, timing: .evenlySpaced) == nil)
+        #expect(Self.index(10, count: 1, timing: .evenlySpaced) == 0)
+        #expect(Self.index(-5, count: 100, timing: .interval(5)) == 0)
     }
 
     @Test("Letterboxed thumbnails are cropped to 16:9 before glowing")

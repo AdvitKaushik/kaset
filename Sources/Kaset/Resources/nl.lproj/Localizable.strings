@@ -751,3 +751,6 @@
 "Subtitles look like this." = "Zo zien ondertitels eruit.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Volgt de ondertitelstijl in Systeeminstellingen → Toegankelijkheid → Ondertiteling.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Geldt voor YouTube-video's in het venster, de losse speler en schermvullende weergave.";
+
+"Show more" = "Meer tonen";
+"Show less" = "Minder tonen";

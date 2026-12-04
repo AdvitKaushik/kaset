@@ -751,3 +751,6 @@
 "Subtitles look like this." = "Altyazılar böyle görünecek.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Sistem Ayarları → Erişilebilirlik → Altyazılar'daki altyazı stilini kullanır.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Penceredeki, ayrı oynatıcıdaki ve tam ekrandaki YouTube videolarına uygulanır.";
+
+"Show more" = "Daha fazla göster";
+"Show less" = "Daha az göster";

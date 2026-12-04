@@ -749,3 +749,6 @@
 "Subtitles look like this." = "字幕はこのように表示されます。";
 "Follows the caption style in System Settings → Accessibility → Captions." = "「システム設定」→「アクセシビリティ」→「字幕」の字幕スタイルに従います。";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "ウインドウ、別ウインドウのプレーヤー、フルスクリーンの YouTube ビデオに適用されます。";
+
+"Show more" = "もっと見る";
+"Show less" = "一部を表示";

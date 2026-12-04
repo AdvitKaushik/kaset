@@ -751,3 +751,6 @@
 "Subtitles look like this." = "As legendas ficarão assim.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Segue o estilo de legendas em Ajustes do Sistema → Acessibilidade → Legendas.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Aplica-se aos vídeos do YouTube na janela, no reprodutor separado e em tela cheia.";
+
+"Show more" = "Mostrar mais";
+"Show less" = "Mostrar menos";

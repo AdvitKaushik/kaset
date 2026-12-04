@@ -750,3 +750,6 @@
 "Subtitles look like this." = "字幕将显示为这样。";
 "Follows the caption style in System Settings → Accessibility → Captions." = "跟随“系统设置”→“辅助功能”→“字幕”中的字幕样式。";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "适用于窗口、弹出播放器和全屏中的 YouTube 视频。";
+
+"Show more" = "展开";
+"Show less" = "收起";

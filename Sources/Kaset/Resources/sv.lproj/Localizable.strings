@@ -751,3 +751,6 @@
 "Subtitles look like this." = "Så här ser undertexterna ut.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Följer undertextstilen i Systeminställningar → Hjälpmedel → Undertexter.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Gäller YouTube-videor i fönstret, den fristående spelaren och helskärm.";
+
+"Show more" = "Visa mer";
+"Show less" = "Visa mindre";

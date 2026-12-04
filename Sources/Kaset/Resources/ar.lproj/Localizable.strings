@@ -751,3 +751,6 @@
 "Subtitles look like this." = "ستظهر الترجمة بهذا الشكل.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "يتبع نمط التسميات التوضيحية في إعدادات النظام ← تسهيلات الاستخدام ← التسميات التوضيحية.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "ينطبق على فيديوهات YouTube في النافذة والمشغّل المنفصل ووضع ملء الشاشة.";
+
+"Show more" = "عرض المزيد";
+"Show less" = "عرض أقل";

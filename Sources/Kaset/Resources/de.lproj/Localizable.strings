@@ -751,3 +751,6 @@
 "Subtitles look like this." = "So sehen Untertitel aus.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Folgt dem Untertitelstil unter „Systemeinstellungen“ → „Bedienungshilfen“ → „Untertitel“.";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Gilt für YouTube-Videos im Fenster, im ausgelagerten Player und im Vollbildmodus.";
+
+"Show more" = "Mehr anzeigen";
+"Show less" = "Weniger anzeigen";

@@ -751,3 +751,6 @@
 "Subtitles look like this." = "Так виглядатимуть субтитри.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Використовує стиль субтитрів із «Системні параметри» → «Доступність» → «Субтитри».";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Застосовується до відео YouTube у вікні, окремому плеєрі та на весь екран.";
+
+"Show more" = "Показати більше";
+"Show less" = "Показати менше";

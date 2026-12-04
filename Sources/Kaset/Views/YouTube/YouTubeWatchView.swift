@@ -24,11 +24,14 @@ struct YouTubeWatchView: View {
         self.settings.resolvedAmbientStyle
     }
 
-    private var ambientLiveFraction: Double? {
+    private var ambientLivePosition: AmbientVideoBackdrop.LivePosition? {
         guard self.youtubePlayer.currentVideo?.videoId == self.video.videoId,
               self.youtubePlayer.duration > 0
         else { return nil }
-        return min(max(self.youtubePlayer.progress / self.youtubePlayer.duration, 0), 1)
+        return AmbientVideoBackdrop.LivePosition(
+            time: self.youtubePlayer.progress,
+            duration: self.youtubePlayer.duration
+        )
     }
 
     private var ambientStoryboardSpec: String? {
@@ -112,12 +115,16 @@ struct YouTubeWatchView: View {
                             videoId: self.video.videoId,
                             thumbnailURL: self.video.thumbnailURL,
                             style: self.ambientStyle,
-                            liveFraction: self.ambientLiveFraction,
+                            livePosition: self.ambientLivePosition,
                             storyboardSpec: self.ambientStoryboardSpec
                         )
                     }
 
                 self.metadataSection
+
+                if let description = self.viewModel.data.descriptionText {
+                    YouTubeVideoDescriptionView(text: description, onSeek: self.seekToDescriptionTimestamp)
+                }
 
                 if !self.viewModel.data.chapters.isEmpty {
                     Divider()
@@ -337,6 +344,18 @@ struct YouTubeWatchView: View {
             canSeekToChapter: self.canSeekToChapter,
             seekToChapter: self.seekToChapter
         )
+    }
+
+    private func seekToDescriptionTimestamp(_ seconds: Int) {
+        let time = Double(seconds)
+        if self.youtubePlayer.currentVideo?.videoId != self.video.videoId {
+            self.startOrAdoptPlayback(startAt: time)
+            return
+        }
+        if self.youtubePlayer.duration > 0, time > self.youtubePlayer.duration {
+            return
+        }
+        self.youtubePlayer.seek(to: time)
     }
 
     private func seekToChapter(_ chapter: YouTubeChapter) {

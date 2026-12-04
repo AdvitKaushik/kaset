@@ -751,3 +751,6 @@
 "Subtitles look like this." = "Так будут выглядеть субтитры.";
 "Follows the caption style in System Settings → Accessibility → Captions." = "Использует стиль субтитров из «Системные настройки» → «Универсальный доступ» → «Субтитры».";
 "Applies to YouTube videos in the window, the pop-out player and full screen." = "Применяется к видео YouTube в окне, отдельном плеере и в полноэкранном режиме.";
+
+"Show more" = "Ещё";
+"Show less" = "Свернуть";
